@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <!-- Clean solid background for both GitHub light & dark mode -->
+  <rect x="0" y="0" width="960" height="580" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#0F172A">UE5 Gameplay Framework：三层生命周期与核心类协作全景图</text>
+  <text x="480" y="60" text-anchor="middle" font-size="13" fill="#475569">决定「每一行逻辑写在哪里」「每一份数据切关后丢不丢」的顶层骨架</text>
+
+  <!-- ==================== LAYER 1: Process Lifetime ==================== -->
+  <rect x="28" y="78" width="904" height="104" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
+  <rect x="40" y="88" width="168" height="24" rx="12" fill="#059669"/>
+  <text x="124" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">第一层：全进程常驻（切关不灭）</text>
+
+  <rect x="230" y="92" width="680" height="76" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+  <text x="250" y="118" font-size="16" font-weight="700" fill="#065F46">UGameInstance（跨关卡总制片人）</text>
+  <text x="250" y="140" font-size="12.5" fill="#334155">生命周期：游戏启动时创建 → 退出程序才销毁（Open Level 切换地图绝不重置）</text>
+  <text x="250" y="159" font-size="12" fill="#047857">典型归属：跨关总金币 / 背包数据 / 全局音频画质设置 / 存档与联机会话管理 / GameInstanceSubsystem</text>
+
+  <!-- Arrow from Layer 1 to Layer 2 -->
+  <line x1="480" y1="168" x2="480" y2="206" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-teal)"/>
+  <text x="492" y="193" font-size="11.5" font-weight="600" fill="#0F766E">贯穿并服务于每个加载的关卡</text>
+
+  <!-- ==================== LAYER 2: Level Lifetime ==================== -->
+  <rect x="28" y="208" width="904" height="148" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8"/>
+  <rect x="40" y="218" width="212" height="24" rx="12" fill="#2563EB"/>
+  <text x="146" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">第二层：单关卡存活（切关重建）</text>
+  <text x="268" y="234" font-size="12.5" font-weight="600" fill="#1E40AF">容器：UWorld / Level（当前地图舞台，Open Level 时整层销毁重建）</text>
+
+  <!-- GameMode Box -->
+  <rect x="48" y="252" width="256" height="90" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="64" y="275" font-size="15" font-weight="700" fill="#1D4ED8">AGameModeBase（本关裁判）</text>
+  <text x="64" y="296" font-size="12" fill="#334155">• 仅存在于 Server（联机权威）</text>
+  <text x="64" y="314" font-size="12" fill="#334155">• 规定默认 PC / Pawn / HUD</text>
+  <text x="64" y="332" font-size="12" fill="#334155">• 胜负规则、倒计时、出生/重生</text>
+
+  <!-- GameState / PlayerState Box -->
+  <rect x="346" y="252" width="248" height="90" rx="10" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.8"/>
+  <text x="362" y="275" font-size="14.5" font-weight="700" fill="#1E40AF">GameState &amp; PlayerState</text>
+  <text x="362" y="296" font-size="12" fill="#334155">• 全场公开记分牌 &amp; 个人档案</text>
+  <text x="362" y="314" font-size="12" fill="#334155">• 自动同步给所有客户端可见</text>
+  <text x="362" y="332" font-size="12" fill="#334155">• 存放比分、剩余时间、玩家战绩</text>
+
+  <!-- PlayerController Box -->
+  <rect x="636" y="252" width="276" height="90" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.4"/>
+  <text x="652" y="275" font-size="15" font-weight="700" fill="#1E3A8A">APlayerController（玩家灵魂）</text>
+  <text x="652" y="296" font-size="12" fill="#1E293B">• 接收键鼠/手柄输入（Enhanced Input）</text>
+  <text x="652" y="314" font-size="12" fill="#1E293B">• 管理鼠标显隐、镜头与 UMG 界面</text>
+  <text x="652" y="332" font-size="12" font-weight="700" fill="#1D4ED8">• 角色死亡销毁时，它依然存活！</text>
+
+  <!-- Arrows within Layer 2 -->
+  <line x1="304" y1="297" x2="342" y2="297" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+  <text x="323" y="289" text-anchor="middle" font-size="10.5" fill="#475569">写入</text>
+
+  <path d="M 176 252 C 176 238, 774 238, 774 250" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-dark)"/>
+  <text x="480" y="246" text-anchor="middle" font-size="11" fill="#334155">配置并生成默认 PlayerController</text>
+
+  <!-- ==================== LAYER 3: Dynamic Lifetime ==================== -->
+  <rect x="28" y="384" width="904" height="140" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.8"/>
+  <rect x="40" y="394" width="224" height="24" rx="12" fill="#D97706"/>
+  <text x="152" y="410" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">第三层：随时动态生灭（Spawn / Destroy）</text>
+
+  <!-- Actor & Component Box -->
+  <rect x="48" y="428" width="256" height="84" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+  <text x="64" y="451" font-size="15" font-weight="700" fill="#B45309">AActor + UComponent</text>
+  <text x="64" y="472" font-size="12" fill="#334155">• 场景万物空壳（门/金币/陷阱/子弹）</text>
+  <text x="64" y="490" font-size="12" fill="#334155">• 靠拼装组件获得模型、碰撞与逻辑</text>
+  <text x="64" y="506" font-size="11.5" fill="#92400E">• 单个实例销毁不影响蓝图资产本身</text>
+
+  <!-- Pawn / Character Box -->
+  <rect x="346" y="428" width="280" height="84" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2.4"/>
+  <text x="362" y="451" font-size="15" font-weight="700" fill="#92400E">APawn / ACharacter（可控肉身）</text>
+  <text x="362" y="472" font-size="12" fill="#1E293B">• 继承自 Actor，可被控制器附身操控</text>
+  <text x="362" y="490" font-size="12" fill="#1E293B">• Character 自带胶囊体+骨骼+移动组件</text>
+  <text x="362" y="506" font-size="11.5" fill="#B45309">• 死亡可 Destroy，由裁判重生再附身</text>
+
+  <!-- UMG Widget Box -->
+  <rect x="668" y="428" width="244" height="84" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+  <text x="684" y="451" font-size="15" font-weight="700" fill="#B45309">UMG Widget / HUD</text>
+  <text x="684" y="472" font-size="12" fill="#334155">• 屏幕 2D 血条、准星、背包、菜单</text>
+  <text x="684" y="490" font-size="12" fill="#334155">• 仅存在于客户端屏幕（服务器无UI）</text>
+  <text x="684" y="506" font-size="11.5" fill="#92400E">• 推荐事件驱动刷新，禁止每帧绑定</text>
+
+  <!-- Cross-layer Arrows (Layer 2 -> Layer 3) -->
+  <!-- GameMode spawns Character -->
+  <path d="M 176 342 L 176 368 L 430 368 L 430 424" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+  <text x="298" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Spawn（按默认配置生成出生肉身）</text>
+
+  <!-- PlayerController Possess Character (Thick highlight arrow) -->
+  <path d="M 720 342 L 720 368 L 535 368 L 535 424" fill="none" stroke="#2563EB" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
+  <rect x="562" y="355" width="136" height="22" rx="11" fill="#2563EB"/>
+  <text x="630" y="370" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Possess（附身控制）</text>
+
+  <!-- PlayerController creates UMG -->
+  <line x1="790" y1="342" x2="790" y2="424" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+  <text x="844" y="374" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Create &amp; Show UI</text>
+
+  <!-- Interaction arrows inside Layer 3 -->
+  <line x1="346" y1="470" x2="308" y2="470" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-teal)" marker-start="url(#arrow-teal)"/>
+  <text x="326" y="460" text-anchor="middle" font-size="10.5" fill="#0F766E">碰撞/接口</text>
+
+  <line x1="626" y1="470" x2="664" y2="470" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-teal)"/>
+  <text x="646" y="460" text-anchor="middle" font-size="10.5" fill="#0F766E">广播</text>
+
+  <!-- Bottom Legend -->
+  <line x1="40" y1="548" x2="72" y2="548" stroke="#2563EB" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
+  <text x="82" y="552" font-size="12" fill="#334155">灵魂附身操控（可热切换）</text>
+
+  <line x1="258" y1="548" x2="290" y2="548" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+  <text x="300" y="552" font-size="12" fill="#334155">创建 / 持有 / 写入</text>
+
+  <line x1="440" y1="548" x2="472" y2="548" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-teal)"/>
+  <text x="482" y="552" font-size="12" fill="#334155">低耦合交互 / 事件驱动通信</text>
+
+  <text x="926" y="552" text-anchor="end" font-size="11.5" fill="#64748B">UE_DAY · Day 001</text>
+</svg>

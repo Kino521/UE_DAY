@@ -1,0 +1,21 @@
+{
+  "course_name": "Unreal Engine 5 完整 90 天冰山体系课程",
+  "repo_url": "https://github.com/Kino521/UE_DAY.git",
+  "total_days": 90,
+  "completed_days": 1,
+  "next_day": 2,
+  "last_generated_date": "2026-12-10",
+  "history": [
+    {
+      "day": 1,
+      "date": "2026-12-10",
+      "stage": "第一层 · 阶段 1",
+      "title": "UE5 玩法框架全景：GameInstance / World / GameMode / PlayerController / Pawn 为什么这样分层",
+      "file": "lessons/Day001_gameplay_framework_overview.md",
+      "assets": [
+        "assets/day001_framework_layers.svg",
+        "assets/day001_why_separate_comparison.svg"
+      ]
+    }
+  ]
+}

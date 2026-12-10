@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <!-- Solid white background -->
+  <rect x="0" y="0" width="960" height="460" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="480" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">为什么 UE 要把游戏拆成这么多类？—— 朴素方案 vs UE5 分层架构对比</text>
+  <text x="480" y="57" text-anchor="middle" font-size="12.5" fill="#475569">看似“多此一举”的拆分，实则是解决切关、死亡重生、换载具与多人联机防作弊的工程底线</text>
+
+  <!-- ==================== LEFT: Naive Monolithic Approach ==================== -->
+  <rect x="28" y="76" width="436" height="356" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.8"/>
+  <rect x="44" y="88" width="210" height="26" rx="13" fill="#E11D48"/>
+  <text x="149" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">反面案例：把所有逻辑塞进主角类</text>
+
+  <!-- GodPlayer Box -->
+  <rect x="52" y="128" width="388" height="106" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+  <text x="246" y="152" text-anchor="middle" font-size="15.5" font-weight="700" fill="#9F1239">BP_GodPlayer（全能上帝类）</text>
+  <text x="70" y="176" font-size="12" fill="#334155">• 键盘鼠标输入 + 跑步跳跃 + 坦克驾驶 if/else</text>
+  <text x="70" y="196" font-size="12" fill="#334155">• 跨关金币 + 背包 + 本关胜负倒计时</text>
+  <text x="70" y="216" font-size="12" fill="#334155">• 暂停菜单 UI + 死亡复活逻辑 + 伤害判定</text>
+
+  <!-- Down arrows to 4 failure cards -->
+  <line x1="148" y1="234" x2="148" y2="256" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <line x1="344" y1="234" x2="344" y2="256" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+
+  <!-- 4 Pain Points -->
+  <rect x="52" y="260" width="186" height="72" rx="8" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.5"/>
+  <text x="64" y="280" font-size="12.5" font-weight="700" fill="#BE123C">✗ 切关数据全蒸发</text>
+  <text x="64" y="300" font-size="11.5" fill="#475569">进入第 2 关旧角色销毁，</text>
+  <text x="64" y="317" font-size="11.5" fill="#475569">第 1 关攒的金币直接归零。</text>
+
+  <rect x="254" y="260" width="186" height="72" rx="8" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.5"/>
+  <text x="266" y="280" font-size="12.5" font-weight="700" fill="#BE123C">✗ 角色一死就卡死</text>
+  <text x="266" y="300" font-size="11.5" fill="#475569">角色销毁后连按键和复活</text>
+  <text x="266" y="317" font-size="11.5" fill="#475569">计时器都没了，玩家变砖。</text>
+
+  <rect x="52" y="344" width="186" height="72" rx="8" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.5"/>
+  <text x="64" y="364" font-size="12.5" font-weight="700" fill="#BE123C">✗ 切载具写满 if/else</text>
+  <text x="64" y="384" font-size="11.5" fill="#475569">开坦克、飞无人机、观战</text>
+  <text x="64" y="401" font-size="11.5" fill="#475569">互相冲突，代码迅速失控。</text>
+
+  <rect x="254" y="344" width="186" height="72" rx="8" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.5"/>
+  <text x="266" y="364" font-size="12.5" font-weight="700" fill="#BE123C">✗ 联机外挂满天飞</text>
+  <text x="266" y="384" font-size="11.5" fill="#475569">客户端手里捏着胜负规则，</text>
+  <text x="266" y="401" font-size="11.5" fill="#475569">改内存就能秒改分数胜利。</text>
+
+  <!-- ==================== RIGHT: UE5 Layered Architecture ==================== -->
+  <rect x="496" y="76" width="436" height="356" rx="12" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.8"/>
+  <rect x="512" y="88" width="218" height="26" rx="13" fill="#0284C7"/>
+  <text x="621" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">UE5 正解：职责分离与热插拔</text>
+
+  <!-- Top row: GI + GM -->
+  <rect x="516" y="128" width="192" height="54" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="612" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">GameInstance</text>
+  <text x="612" y="170" text-anchor="middle" font-size="11.5" fill="#047857">跨关总金币 / 背包（永不丢）</text>
+
+  <rect x="720" y="128" width="192" height="54" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="816" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">GameMode（仅服务端）</text>
+  <text x="816" y="170" text-anchor="middle" font-size="11.5" fill="#1E40AF">胜负裁判 / 复活发令（防作弊）</text>
+
+  <!-- Middle: PlayerController -->
+  <rect x="580" y="198" width="268" height="48" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="714" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">PlayerController（永生灵魂）</text>
+  <text x="714" y="236" text-anchor="middle" font-size="11.5" fill="#1E293B">键鼠输入 + 菜单UI + 随时 Possess 切肉身</text>
+
+  <!-- 3 Possess arrows to 3 hot-swappable Pawns -->
+  <line x1="636" y1="246" x2="582" y2="274" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="714" y1="246" x2="714" y2="274" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="792" y1="246" x2="846" y2="274" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="516" y="278" width="124" height="46" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="578" y="298" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">人形主角</text>
+  <text x="578" y="315" text-anchor="middle" font-size="11" fill="#78350F">Character</text>
+
+  <rect x="652" y="278" width="124" height="46" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="714" y="298" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">载具 / 坦克</text>
+  <text x="714" y="315" text-anchor="middle" font-size="11" fill="#78350F">Vehicle Pawn</text>
+
+  <rect x="788" y="278" width="124" height="46" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="850" y="298" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">侦察无人机</text>
+  <text x="850" y="315" text-anchor="middle" font-size="11" fill="#78350F">Drone Pawn</text>
+
+  <!-- Summary Benefits Box -->
+  <rect x="516" y="340" width="396" height="76" rx="8" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.6"/>
+  <text x="530" y="362" font-size="12" font-weight="700" fill="#0369A1">✓ 一次分层，同时换来四大商业级红利：</text>
+  <text x="530" y="383" font-size="11.5" fill="#334155">1. 切关与死亡天然安全，数据不丢、操作不断档</text>
+  <text x="530" y="403" font-size="11.5" fill="#334155">2. 零 if/else 热切换载具/观战，且默认具备多人联机安全骨架</text>
+</svg>
