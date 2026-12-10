@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="960" height="360" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="480" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">用 3 个你玩过的游戏画面，记住为什么 UE 要这样分</text>
+
+  <!-- Card 1: LOL -->
+  <rect x="28" y="62" width="286" height="270" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8"/>
+  <rect x="44" y="76" width="124" height="26" rx="13" fill="#2563EB"/>
+  <text x="106" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">《英雄联盟》画面</text>
+  <text x="44" y="128" font-size="15.5" font-weight="700" fill="#1E3A8A">英雄阵亡，你照样能逛商店</text>
+  <text x="44" y="154" font-size="13" fill="#334155">死掉的是峡谷里的英雄身体，</text>
+  <text x="44" y="174" font-size="13" fill="#334155">坐在电脑前的你依然能切视角、</text>
+  <text x="44" y="194" font-size="13" fill="#334155">买装备、看复活倒计时。</text>
+  <rect x="44" y="218" width="254" height="96" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="58" y="242" font-size="12.5" font-weight="700" fill="#1D4ED8">对应 UE 的拆分：</text>
+  <text x="58" y="264" font-size="12.5" fill="#334155">• 你本人 = PlayerController</text>
+  <text x="58" y="284" font-size="12.5" fill="#334155">• 场上英雄 = Character</text>
+  <text x="58" y="304" font-size="12.5" fill="#334155">• 复活倒计时 = GameMode 管</text>
+
+  <!-- Card 2: GTA 5 -->
+  <rect x="337" y="62" width="286" height="270" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.8"/>
+  <rect x="353" y="76" width="120" height="26" rx="13" fill="#D97706"/>
+  <text x="413" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">《GTA 5》画面</text>
+  <text x="353" y="128" font-size="15.5" font-weight="700" fill="#92400E">按 F 上车，立刻变开跑车</text>
+  <text x="353" y="154" font-size="13" fill="#334155">前一秒在路上跑步，按一下 F</text>
+  <text x="353" y="174" font-size="13" fill="#334155">坐进跑车或直升机，键盘立刻</text>
+  <text x="353" y="194" font-size="13" fill="#334155">变成踩油门、拉升机头。</text>
+  <rect x="353" y="218" width="254" height="96" rx="8" fill="#FFFFFF" stroke="#FDE68A"/>
+  <text x="367" y="242" font-size="12.5" font-weight="700" fill="#B45309">对应 UE 的机制：</text>
+  <text x="367" y="264" font-size="12.5" fill="#334155">• 人和车是各自独立的 Pawn</text>
+  <text x="367" y="284" font-size="12.5" fill="#334155">• 只需把 PlayerController</text>
+  <text x="367" y="304" font-size="12.5" fill="#334155">  重新 Possess（附身）到车上</text>
+
+  <!-- Card 3: Roguelike / Adventure -->
+  <rect x="646" y="62" width="286" height="270" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
+  <rect x="662" y="76" width="136" height="26" rx="13" fill="#059669"/>
+  <text x="730" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">《黑神话/闯关》画面</text>
+  <text x="662" y="128" font-size="15.5" font-weight="700" fill="#065F46">换到下一章，背包不能丢</text>
+  <text x="662" y="154" font-size="13" fill="#334155">打完第一章黑风山进入第二章，</text>
+  <text x="662" y="174" font-size="13" fill="#334155">整张地图的小怪和机关全清空，</text>
+  <text x="662" y="194" font-size="13" fill="#334155">但你攒的灵蕴、葫芦必须带走。</text>
+  <rect x="662" y="218" width="254" height="96" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="676" y="242" font-size="12.5" font-weight="700" fill="#047857">对应 UE 的边界：</text>
+  <text x="676" y="264" font-size="12.5" fill="#334155">• 换地图 = 旧关卡全部销毁</text>
+  <text x="676" y="284" font-size="12.5" fill="#334155">• 跨关数据放 GameInstance</text>
+  <text x="676" y="304" font-size="12.5" fill="#334155">• 关机不丢则再存进存档文件</text>
+</svg>

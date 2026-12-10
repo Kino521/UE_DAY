@@ -1,171 +1,154 @@
-# Day 001：别背概念，先亲手“弄死”主角 —— 一次看穿 UE5 玩法框架
+# Day 001：用玩过的游戏看懂 UE5 —— 玩法框架的 4 个核心角色
 
-> 第一层 · 阶段 1 · **第 1 / 45 天** · 配套本地交互模拟器：[demos/day001_framework_sim.html](../demos/day001_framework_sim.html)（下载或本地双击直接点着玩）
+> 第一层 · 阶段 1 · **第 1 / 45 天** · 配套本地交互模拟器：[demos/day001_framework_sim.html](../demos/day001_framework_sim.html)（离线双击即可点着玩）
 
-一句话剧透今天的全部内容：**UE5 把游戏强行拆成 `GameInstance`、`GameMode / GameState`、`PlayerController`、`Pawn / Character`，根本不是为了折磨新手，而是为了保住两条命——“别让易碎的身体拖死玩家和规则”，以及“别让客户端手里攥着能作弊的裁判权”。**
+不管一个 UE 游戏画面有多复杂，后台管事的核心就 **4 样东西**：**玩家本人**、**屏幕里的身体**、**这一关的规则书**、**跨关记事本**。今天用你平时玩过的游戏画面，5 分钟把它们各自干嘛、为什么必须拆开彻底理顺。
 
-先扫一眼整张地图（全课只用你最熟的《英雄联盟》来类比）：
+![UE5 玩法框架三层总览](../assets/day001_framework_layers.svg)
 
-![UE5 Gameplay Framework 三层生命周期与协作全景](../assets/day001_framework_layers.svg)
-
----
-
-## 一、凭直觉写主角，5 秒钟原地去世
-
-如果你刚打开 UE5，手肯定比脑子快：建一个 `BP_Hero` 蓝图，WASD 往里塞、按 ESC 开菜单往里塞、血条归零就 `Destroy Actor` 再 `Delay 3 秒` 复活。逻辑顺滑得像德芙，对吧？
-
-点 Play，故意让小怪把主角拍死。主角“啪”一声消失了——然后整个游戏陷入死一般的寂静。3 秒过去了，30 秒过去了，人没复活，连按 ESC 暂停都没反应。
-
-引擎没卡死，它只是太听话了：你刚才亲手把主角销毁了，而你写在它身上的那个 3 秒倒计时和键盘监听，**正背在主角的尸体上一起火化了**。你不能指望一个刚火化完的人，3 秒后自己爬起来签复活协议。
-
-想想打 LOL 的时候：亚索 0-10 死了屏幕变灰，死的是峡谷里那具肉身，坐在电脑前的**你本人**可没死——你照样能拖小地图、逛商店、打字指挥队友。UE 就是把这层窗户纸捅破，硬把“人”一刀切成了两半：
-
-- 坐在屏幕前、永远握着键鼠和菜单的你，叫 **`PlayerController`**（玩家控制器）；
-- 场上跑来跑去挨打的那具肉身，叫 **`Pawn`**（人形特化版自带胶囊体、骨骼和强力移动组件，叫 **`Character`**）。
-
-把你的灵魂插到哪具肉身上，就靠一句 **`Possess(Pawn)`（附身）**。这一刀下去，白嫖三个爽到飞起的好处：
-
-1. 主角死了被 `Destroy`，`PlayerController` 稳稳活着，菜单照开、镜头照切观战；
-2. 走到一辆坦克旁边按 F，不用在主角蓝图里写满恶心的 `if (我在坦克里)`，直接 `UnPossess(人)` → `Possess(坦克)`，按键立刻开始转炮塔；
-3. 更骚的是，AI 也有个亲兄弟叫 **`AIController`**，调的也是同一个 `Possess`。LOL 队友掉线系统托管、战术游戏一键接管 AI 队友，**角色蓝图一行都不用改**——换个大脑插上去就完事了。
+| 说人话 | UE 里的英文名 | 干嘛用的 |
+| :--- | :--- | :--- |
+| **玩家本人**（拿手柄/键鼠的你） | `PlayerController` | 接收按键输入、管理暂停菜单和鼠标光标 |
+| **操控的身体**（屏幕里的角色/载具） | `Character` / `Pawn` | 在地图里跑、跳、碰撞、掉血 |
+| **本关规则书** | `GameMode` | 决定怎么算赢、死了几秒复活、开局生成什么角色 |
+| **跨关记事本** | `GameInstance` | 存总金币、背包、音量设置，换地图不会被清空 |
 
 ---
 
-## 二、那复活谁管？为什么还要拆个 `GameState` 出来？
+## 一、为什么 UE 非要拆成这 4 样？看 3 个真实游戏画面
 
-既然肉身会死，复活倒计时、刷怪、杀够 10 只怪算赢这些“规矩”显然不能放肉身上。UE 给了每张地图一个专职裁判：**`GameMode`**（就像 LOL 的“召唤师峡谷 5v5”和“极地大乱斗”，同一张引擎，换个模式规则全变）。主菜单和 Boss 关甚至不用写代码，直接在地图的 `World Settings → GameMode Override` 换个下拉选项就行。
+![用 3 个真实游戏画面看懂 UE 玩法框架](../assets/day001_game_examples.svg)
 
-但新手马上会疑惑：*既然有了 `GameMode` 管规则，干嘛还多造一个 `GameState` 和 `PlayerState`？*
+### 1. 看《英雄联盟》：为什么“玩家本人”和“英雄身体”要分开？
 
-因为 UE 是靠《虚幻竞技场》这种大型联机射击游戏起家的，**反作弊刻在骨子里**。联机的时候，**`GameMode` 压根不会发到玩家的电脑上**——你在客户端蓝图里调 `GetGameMode`，拿到的永远是个冷冰冰的空指针（`None`）。外挂就算把客户端内存翻个底朝天，也碰不到裁判一根毫毛。
+打《英雄联盟》时，你的英雄阵亡、屏幕变灰，但你照样能拖小地图、打开商店买装备、看复活倒计时。
 
-可客户端屏幕上总得显示“当前比分 3:1、还剩 45 秒”吧？所以 Epic 把**裁判权**锁死在服务器的 `GameMode`，再把**允许全员围观的公开记分牌**拆成 `GameState`（全场）和 `PlayerState`（个人战绩），服务器算完往牌子上一写，引擎自动同步给所有人看。
+如果一个新手做游戏图省事，把“按键盘移动”“按 ESC 开菜单”“血量归零后等 3 秒复活”全部写在英雄蓝图里，会发生什么？英雄一死被销毁，挂在它身上的按键监听和 3 秒倒计时也会跟着一起消失——角色没了，菜单打不开，复活也永远不会触发。
 
-![一个勇者类是如何被四个问题拆成标准框架的](../assets/day001_story_evolution.svg)
+所以 UE 把这两件事拆开了：
+- **`PlayerController` 代表坐在电脑前的你**。只要还在这一关，英雄死了它也好好活着，按键和菜单永远有效。
+- **`Pawn` 代表地图里能被操控的身体**（人形角色最常用，UE 提前帮它装好了碰撞胶囊、骨骼和行走跳跃能力，叫做 **`Character`**）。
+
+### 2. 看《GTA 5》：为什么按一下 F 就能从走路秒变开跑车？
+
+玩《GTA 5》时，你上一秒还在街头跑步，按一下 F 坐进跑车，WASD 立刻变成踩油门和打方向盘；换上直升机，按键又变成拉升和悬停。
+
+如果所有代码都写死在主角身上，每加一种载具就要在主角蓝图里写一大堆判断：“我现在在车里吗？在直升机里吗？”。
+
+拆开之后就非常干净：主角是一个 `Character`，跑车是一个 `Pawn`，直升机是另一个 `Pawn`，它们各自只管好“自己怎么动”。上车时，引擎只做一件事：让你的 `PlayerController` 离开主角，改去连接跑车——UE 把“连接并操控某个身体”这个动作叫做 **`Possess`（附身）**。
+
+这样做还有一个额外好处：电脑控制的敌人用的叫 `AIController`，和你的 `PlayerController` 用的是同一套 `Possess` 接口。就像《英雄联盟》里队友掉线后系统自动接管他的英雄一样，肉身本身一行代码都不用改，换个控制器接管就行了。
+
+### 3. 看《黑神话：悟空》或闯关游戏：换地图为什么不能把金币存在角色身上？
+
+玩闯关游戏时，打完第一章黑风山进入第二章，上一章地图里的地形、小怪、机关全都要清场释放内存，换上新地图。
+
+在 UE 里，切换关卡时，**旧关卡里的一切都会清空重建**——地图、怪物、主角、`PlayerController`、`GameMode` 全部销毁，新关卡再重新生成一套。如果把攒下的金币存在主角身上，切进第二章直接归零。
+
+唯有 **`GameInstance`** 独立在所有关卡之外，从你双击打开游戏一直活到退出程序。所以总金币、已解锁装备、音量设置这类“换地图不能丢”的数据，要放在 `GameInstance` 里。
+
+> 注意一点区别：和网游云端账号不同，`GameInstance` 只活在电脑内存里，**彻底关掉游戏程序还是会清空**。想要明天再打开游戏还在，后面 Day 026 会学用存档（`SaveGame`）写进硬盘。
+
+### 4. 再顺手认 1 个名字：为什么《英雄联盟》不能把规则放在玩家电脑上？
+
+《英雄联盟》里，同一套引擎可以玩“召唤师峡谷 5v5”，也可以切“极地大乱斗”，规则完全不同——在 UE 里，这就是给不同地图选不同的 **`GameMode`**（在地图设置里选一个下拉框就能切换，不用改代码）。
+
+而如果是多人联机游戏，裁判规则（`GameMode`）只能跑在官方服务器上，不能发到玩家电脑里，否则玩家改一下本地数据就能直接判自己赢。可玩家屏幕上又必须看到“当前比分 12:8、还剩 5 分钟”，所以 UE 另外配了一块公开的**记分牌（`GameState`）**和**个人战绩牌（`PlayerState`）**：服务器算完结果抄到牌子上，自动同步给所有玩家看。
+
+> **公平说一下代价**：这套分工在做一个很小的单机 Demo 时，会让你觉得有点绕——明明只想让一个方块动起来，却要配齐 `GameMode`、`PlayerController`、`Pawn`。但只要游戏做到多关卡、多载具或者以后想加联机，这套提前铺好的结构会省下大量推倒重来的麻烦。
 
 ---
 
-## 三、切到第二关，金币怎么清零了？（大钊 InsideUE 底层视角）
-
-第一关顺顺利利打完，你兴奋地调了一句 `Open Level` 进第二关，低头一看：第一关辛辛苦苦攒的 500 金币直接归零。
-
-为什么？别去死记硬背“谁切关死、谁不死”，直接看穿 **UE 底层源码的对象持有树**，一秒就记一辈子：
-
-```mermaid
-flowchart LR
-    Engine["UGameEngine (引擎本体)"] --> GI["UGameInstance (直接继承 UObject, 不属任何关卡)"]
-    Engine --> WC["FWorldContext"]
-    WC --> World["UWorld (当前关卡, Open Level 时连根拆掉重建)"]
-    World --> GM["AGameModeBase (Actor)"]
-    World --> GS["AGameStateBase / APlayerState (Actor)"]
-    World --> PC["APlayerController (Actor)"]
-    World --> Level["ULevel (普通 Actor / Pawn / Character)"]
-```
-
-在 UE 里，**`AActor` 真正的意思就是“寄宿在某个 `UWorld` 里的生物”**。`GameMode`、`GameState`、`PlayerController` 哪怕你在地图里看不见模型，它们骨子里全都是 `AActor`。一调 `Open Level`，旧 `UWorld` 连锅端，锅里所有 Actor 一个活口不留。
-
-唯有最上面那个 **`UGameInstance`** 根本不是 Actor——它直接继承自 `UObject`，死死抱在引擎本体 `UGameEngine` 大腿上，压根不住在任何关卡里。所以跨关金币、背包、音量设置放它身上，切十张地图也纹丝不动。（唯一要注意它和 LOL 云端账号的区别：它只活在电脑内存里，**关掉整个游戏程序也会清空**，想明天开机还在得靠 Day 026 的 `SaveGame` 写进硬盘。）
-
-> **公平说一句代价**：这套分层前期确实“重”。做个极简 Demo 都要配齐 GameMode / PC / Pawn，远不如 Unity 拖个脚本上场那么随手。但只要你的游戏超过 3 张地图、几种载具，或某天老板突然说“加个双人联机吧”，今天先付的这点架构首付，能救你免于推倒重写。
-
----
-
-## 四、按下 Play 到死亡复活：引擎真实一秒发生了什么
+## 二、游戏跑起来时，它们怎么配合？（以角色死亡复活为例）
 
 ```mermaid
 sequenceDiagram
-    participant E as UGameEngine
-    participant GM as GameMode (裁判)
-    participant PC as PlayerController (灵魂)
-    participant H1 as 旧 Character
-    participant H2 as 新 Character
+    participant GM as 本关规则书 (GameMode)
+    participant PC as 玩家本人 (PlayerController)
+    participant H1 as 旧角色 (Character)
+    participant H2 as 新角色 (Character)
 
-    E->>GM: 1. 按关卡配置创建裁判
-    GM->>PC: 2. 创建 PlayerController + PlayerState
-    GM->>H1: 3. 在出生点 Spawn 默认勇者
-    GM->>PC: 4. 调 Possess 把你插进勇者身体
-    Note over PC,H1: 战斗中... 勇者血条归零
-    H1->>GM: 5. 死前托孤: 把 GetController() 交给裁判
-    H1->>H1: 6. Destroy 销毁旧尸体
-    Note over PC: 你本人稳稳活着，ESC 菜单照常弹
-    GM->>H2: 7. 裁判等 3 秒后生成新勇者
-    GM->>PC: 8. 重新 Possess，瞬间满血复活
+    Note over GM,H1: 开局自动完成
+    GM->>PC: 1. 生成玩家控制器
+    GM->>H1: 2. 在出生点生成角色
+    GM->>PC: 3. 让玩家附身 (Possess) 到角色
+    Note over PC,H1: 游玩中：角色血量归零
+    H1->>GM: 4. 通知规则书“我阵亡了”，并交出自己的控制器
+    H1->>H1: 5. 销毁旧角色
+    Note over PC: 玩家本人还活着，按 ESC 菜单依然正常
+    GM->>H2: 6. 规则书等 3 秒后，在出生点生成新角色
+    GM->>PC: 7. 让玩家重新附身到新角色，恢复操控
 ```
 
-落在蓝图上干净得像两句对话：
-1. **勇者 `BP_Hero`（只管临终托孤）**：`Event AnyDamage` 扣血 → `HP <= 0` → `Get Controller` → 通知 `GameMode.RequestRespawn(Controller)` → 安心 `Destroy Actor`。
-2. **裁判 `GM_Battle`（稳坐后台发新肉身）**：收到通知 → `Delay 3.0s` → `Find Player Start` → `SpawnActor` → 令原 `Controller` 执行 `Possess`。
-
-翻开 UE 的 C++ 源码，你会发现 Epic 早就料到每个人都要写这套逻辑，直接在 `AGameModeBase` 里送了你一个现成函数：
-```cpp
-void AMyGameMode::RequestRespawn(AController* DeadController)
-{
-    if (DeadController)
-    {
-        // 自动找出生点 -> 生成 DefaultPawn -> 令 DeadController 重新 Possess
-        RestartPlayer(DeadController);
-    }
-}
-```
-看函数长在谁身上，就彻底明白谁该干什么活。
+实际在蓝图里落地，只分成非常清楚的两段：
+1. **角色蓝图里**：扣血到 0 → 拿到控制自己的 `PlayerController` → 通知 `GameMode` 准备复活 → 销毁自己。
+2. **规则书（`GameMode`）里**：收到通知 → 等 3 秒（因为规则书没死，倒计时不会中断）→ 找到出生点生成新角色 → 让原来的 `PlayerController` 重新 `Possess` 新角色。
 
 ---
 
-## 五、4 个新手必踩的雷（一句话避开）
+## 三、新手最容易踩的 4 个坑
 
-- **切关金币归零**：塞进了 `Character` 或 `GameMode`，一换 `UWorld` 全灭 → 跨关数据进 `GameInstance`，关机不丢写 `SaveGame`。
-- **复活倒计时人间蒸发**：`DestroyActor` 后面接了 `Delay` → 尸体一烧所有延迟当场腰斩，定时重生交给 `GameMode`。
-- **联机客户端 `GetGameMode` 疯狂报空**：客户端根本没裁判 → 客户端 UI 读时间/比分统统找 `GameState / PlayerState`。
-- **把设计图当成品改**：内容浏览器里的 `BP_Coin` 是图纸（Class），场景里 20 个金币是 20 个实体（Instance）；吃掉 3 号只删 3 号，改 1 号的属性也不会污染图纸默认值。
+1. **切到下一关，金币和装备变 0 了**：原因在于把数据存在了角色或 `GameMode` 里，换关卡全被清场了。跨关卡要带走的数据放 `GameInstance`。
+2. **角色死了之后永远不复活**：原因是在角色蓝图里先执行了“销毁自己”，后面接的“等 3 秒复活”跟着一起失效了。倒计时复活交给 `GameMode`。
+3. **做联机时，客户端读 `GameMode` 报错为空**：客户端电脑里没有 `GameMode`。客户端界面要显示比分、时间，统一读 `GameState` 或 `PlayerState`。
+4. **分不清“图纸”和“实物”**：内容浏览器里的金币蓝图是**设计图纸**，摆在地图里的 20 个金币是造出来的 20 个**独立实物**。吃掉其中一个并销毁，另外 19 个和图纸都不会受影响。
 
 ---
 
-## 六、官方视频 + 三位大神对应精读
+## 四、官方视频与推荐老师
 
 **Epic 官方资源**
-- [BeginPlay 官方入门学习路径](https://dev.epicgames.com/community/learning/learning-path/vP8/beginplay) — 官方新手视频路线，建立关卡与编辑器全局直觉。
-- [Blueprints and Gameplay for Game Designers](https://dev.epicgames.com/community/learning/courses/4J/blueprints-and-gameplay-for-game-designers) — 官方蓝图与玩法课程，对照看 GameMode / PC / Pawn 实操配置。
-- [Unreal Engine 官方 YouTube：Gameplay Framework 专题](https://www.youtube.com/@UnrealEngine/search?query=Gameplay%20Framework) — 优先刷 *Understanding Unreal Engine Gameplay Framework*（Switching to Unreal）与 Tom Looman 的 *Inside Unreal*。
-- 官方查字典：[Gameplay Framework Quick Reference](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-framework-quick-reference-in-unreal-engine) · [Player Controllers](https://dev.epicgames.com/documentation/en-us/unreal-engine/player-controllers-in-unreal-engine) · [Controllers](https://dev.epicgames.com/documentation/en-us/unreal-engine/controllers) · [Pawn](https://dev.epicgames.com/documentation/en-us/unreal-engine/pawn)
+- [BeginPlay 官方入门学习路径](https://dev.epicgames.com/community/learning/learning-path/vP8/beginplay) — Epic 官方零基础视频路线，建立对引擎和关卡的整体直觉。
+- [Blueprints and Gameplay for Game Designers](https://dev.epicgames.com/community/learning/courses/4J/blueprints-and-gameplay-for-game-designers) — 官方蓝图与玩法课程，看 `GameMode`、`PlayerController`、`Pawn` 怎么在编辑器里配在一起。
+- [Unreal Engine 官方 YouTube：Gameplay Framework 专题](https://www.youtube.com/@UnrealEngine/search?query=Gameplay%20Framework) — 推荐看 *Understanding Unreal Engine Gameplay Framework*（Switching to Unreal 系列）。
+- 官方速查文档：[Gameplay Framework Quick Reference](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-framework-quick-reference-in-unreal-engine) · [Player Controllers](https://dev.epicgames.com/documentation/en-us/unreal-engine/player-controllers-in-unreal-engine) · [Pawn](https://dev.epicgames.com/documentation/en-us/unreal-engine/pawn)
 
-**三位标杆老师频道（建议直接收藏）**
-- **Alex Forsythe**：[@AlexForsythe (YouTube)](https://www.youtube.com/@AlexForsythe) — 看他的 *Unreal Engine Architecture* 动画解析（B站搜“Alex Forsythe 虚幻架构”有熟肉），看完对本课豁然开朗。
-- **大钊（Epic Games 技术专家）**：[《InsideUE4》架构剖析（知乎）](https://zhuanlan.zhihu.com/p/637380907) · [UnrealSpecifiers 宏百科（GitHub）](https://github.com/fjz13/UnrealSpecifiers) — 中文圈解剖 `UWorld / GameInstance / Gameplay` 源码的顶级教材。
-- **PrismaticaDev**：[@PrismaticaDev (YouTube)](https://www.youtube.com/@PrismaticaDev) — 节奏极快、风趣通透的材质/渲染/特效王牌频道，提前收藏留给第二层。
+**三位高口碑老师频道（建议收藏）**
+- **Alex Forsythe**：[@AlexForsythe (YouTube)](https://www.youtube.com/@AlexForsythe) — 用清晰动画把 UE 架构和设计原因讲得非常直观（B站可搜“Alex Forsythe 虚幻架构”看中文字幕）。
+- **大钊（Epic Games 技术专家）**：[《InsideUE4》架构系列（知乎）](https://zhuanlan.zhihu.com/p/637380907) · [UnrealSpecifiers（GitHub）](https://github.com/fjz13/UnrealSpecifiers) — 后面学到第三层引擎底层和 C++ 时极具价值的中文资料。
+- **PrismaticaDev**：[@PrismaticaDev (YouTube)](https://www.youtube.com/@PrismaticaDev) — 讲材质、渲染和特效非常生动直白，留给第二层重点看。
 
 ---
 
-## 七、3 道快准狠自测
+## 五、3 道练习题（结合真实游戏想想看）
 
-**1. 下面 5 样东西分别该塞给谁？**（`GameInstance` / `GameMode` / `GameState` / `PlayerController` / `Character`）
-(a) 第一关带到第二关的 500 金币；(b) 主角此刻是不是正在空中二段跳；(c) “60 秒内干掉 Boss 算赢”的判定；(d) 挂在屏幕顶上给全队看的剩余倒计时；(e) 按 Tab 打开背包并切出鼠标光标。
+**1. 像做《黑神话》或《塞尔达》一样，下面 5 样东西分别该放进哪一个类？**（`GameInstance` / `GameMode` / `GameState` / `PlayerController` / `Character`）
+- (a) 第一章攒下、带到第二章继续用的金币
+- (b) 主角当前是不是正在跳跃
+- (c) “60 秒内击败 Boss 即胜利”的判定规则
+- (d) 联机模式下，显示在所有人屏幕顶部的倒计时
+- (e) 按 Tab 打开背包界面并呼出鼠标光标
 
 <details>
 <summary>展开解析</summary>
 
-(a) `GameInstance`（不住在关卡里，切关不丢）；(b) `Character`（肉身瞬时物理状态）；(c) `GameMode`（规则裁判，锁在服务器）；(d) `GameState`（公开同步记分牌，给客户端 UI 读）；(e) `PlayerController`（玩家操作与 UI，肉身死了也能按）。
+- (a) **`GameInstance`**：跨地图不能丢。
+- (b) **`Character`**：属于身体此刻的动作状态。
+- (c) **`GameMode`**：属于这一关的规则。
+- (d) **`GameState`**：公开同步给所有玩家屏幕看的数据。
+- (e) **`PlayerController`**：玩家的操作和界面管理，即使角色刚阵亡也能正常响应。
 
 </details>
 
-**2. 主角死后 3 秒内，你想让玩家像 CS 观战一样在天上自由飞来飞去，3 秒后自动拉回新复活的主角。怎么改最干净？**
+**2. 玩《CS2》或吃鸡时，你阵亡后镜头可以在地图里自由飞着观战，等下一回合开始再切回新生成的角色。用今天学的 UE 思路怎么实现？**
 
 <details>
 <summary>展开解析</summary>
 
-UE 早就替你想好了，内置了一个无碰撞纯飞行的 `SpectatorPawn`。主角死后，`GameMode` 生成它并让原 `PlayerController` 执行 `Possess`；3 秒后生成新 `Character`，再把 `PlayerController` 切回去 `Possess` 新主角并删掉观战 Pawn——主角蓝图从头到尾压根不知道观战模式的存在。
+准备一个只能自由飞行、没有血量和碰撞的观战身体（UE 已经自带了一个现成的观战 Pawn）。角色阵亡时，`GameMode` 生成观战身体，让你的 `PlayerController` 去 `Possess` 它；新回合开始时，`GameMode` 再生成新角色，让 `PlayerController` 切回去 `Possess` 新角色，并销毁观战身体。整个过程不需要在角色蓝图里写任何观战代码。
 
 </details>
 
-**3. 既然 `GameInstance` 切关不死，我把所有变量全塞进去不就永远不会丢数据了吗？**
+**3. 既然 `GameInstance` 换地图不会清空，为什么不把所有数据都放进 `GameInstance` 省事？**
 
 <details>
 <summary>展开解析</summary>
 
-第一，**数据该活多久就该放活多久的对象上**——把“本关杀怪数”塞进 `GameInstance`，进第二关没清零会直接秒判通关；第二，全塞进去会把 `GameInstance` 养成人人不敢碰的垃圾场（Day 009 我们会用 UE5 的 `Subsystem` 把全局功能切得干干净净）。
+两个原因：第一，很多数据**本来就应该随关卡重置**（比如“这一关已经打倒的怪物数量”，如果放进 `GameInstance`，进第二关没清零会直接误判通关）；第二，把所有东西都塞进同一个地方会让它变得非常臃肿难维护。原则很简单：**数据该活多久，就放在活多久的对象上。**
 
 </details>
 
 ---
 
 ## 明日预告（Day 002）
-刚搭完骨架，明天直接拆 UE 新手最容易原地爆内存的暗雷——**硬引用 vs 软引用与引用链雪崩**：为什么你只在主角蓝图里随手连了一个 Boss 变量，游戏一启动内存就凭空暴涨 2GB？
+弄懂了 4 个核心角色的分工，明天看一个新手最常踩的内存坑：**硬引用 vs 软引用**——为什么有时候你只是在主角蓝图里连了一个 Boss，游戏一启动内存就会暴涨？

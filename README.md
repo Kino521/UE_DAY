@@ -1,7 +1,7 @@
 # Unreal Engine 5 完整 45 天高密度课程（UE_DAY）
 
 > 覆盖 Unreal Engine 5 完整技术冰山（4 大层级 · 12 阶段），每天早上 **07:00（北京时间）** 自动生成一节高密度深度课并推送更新。
-> **三师合体标准**：融合 **Alex Forsythe**（极简高密度架构图解 + 讲透为什么）、**大钊 InsideUE**（UE 底层对象树与源码透视）、**PrismaticaDev**（快节奏、有锐度、说人话不枯燥），每课配 SVG/Mermaid 图、Epic 官方视频与三位老师精读资源。
+> **写作标准**：纯说人话、结合真实知名游戏（《英雄联盟》《GTA 5》《黑神话》等）讲清“为什么这样设计”，零油腻段子、不超纲堆砌黑话；每课配中文清晰 SVG 图、可点击交互 HTML 演示页、Epic 官方视频与高口碑老师资源。
 
 ---
 
@@ -9,7 +9,7 @@
 
 - **当前进度**：`1 / 45` 天（`2.2%`）
 - **当前阶段**：第一层（玩法框架、物理、蓝图与 UI）· 阶段 1
-- **最近更新**：`2026-12-10` — [Day 001：玩法框架一次吃透](lessons/Day001_gameplay_framework_core.md)
+- **最近更新**：`2026-12-10` — [Day 001：用玩过的游戏看懂 UE5 玩法框架](lessons/Day001_gameplay_framework_core.md)
 - **完整 45 天高密度课表**：查看 [SYLLABUS.md](SYLLABUS.md)
 
 ```mermaid
@@ -27,7 +27,7 @@ flowchart LR
 
 | 课次 | 更新日期 | 所属阶段 | 课程主题 | 配套原理图 |
 | :---: | :---: | :--- | :--- | :--- |
-| **Day 001** | 2026-12-10 | 阶段 1：玩法框架 | [别背概念，先亲手“弄死”主角（玩法框架一次看穿）](lessons/Day001_gameplay_framework_core.md) | [交互模拟器](demos/day001_framework_sim.html) · [三层全景图](assets/day001_framework_layers.svg) · [拆分演化图](assets/day001_story_evolution.svg) |
+| **Day 001** | 2026-12-10 | 阶段 1：玩法框架 | [用玩过的游戏看懂 UE5：玩法框架的 4 个核心角色](lessons/Day001_gameplay_framework_core.md) | [交互演示](demos/day001_framework_sim.html) · [三层总览图](assets/day001_framework_layers.svg) · [真实游戏对照图](assets/day001_game_examples.svg) |
 
 ---
 

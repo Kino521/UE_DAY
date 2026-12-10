@@ -10,13 +10,13 @@
       "day": 1,
       "date": "2026-12-10",
       "stage": "第一层 · 阶段 1",
-      "title": "别背概念，先亲手“弄死”主角：一次看穿 UE5 玩法框架",
+      "title": "用玩过的游戏看懂 UE5：玩法框架的 4 个核心角色",
       "file": "lessons/Day001_gameplay_framework_core.md",
       "demo": "demos/day001_framework_sim.html",
-      "running_example": "单套游戏类比：英雄联盟；三师合体自然口语 + 交互 HTML 模拟器",
+      "running_example": "《英雄联盟》《GTA 5》《黑神话》真实游戏画面；纯说人话，零油腻段子",
       "assets": [
         "assets/day001_framework_layers.svg",
-        "assets/day001_story_evolution.svg"
+        "assets/day001_game_examples.svg"
       ]
     }
   ]

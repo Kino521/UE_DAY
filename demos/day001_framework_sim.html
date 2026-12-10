@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Day 001 交互模拟器 · UE5 Gameplay Framework</title>
+  <title>Day 001 交互演示 · UE5 玩法框架</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -13,7 +13,7 @@
       display: flex; justify-content: center;
     }
     .app { width: 100%; max-width: 860px; }
-    h1 { font-size: 22px; margin: 0 0 6px; }
+    h1 { font-size: 21px; margin: 0 0 6px; }
     .sub { font-size: 13px; color: #94A3B8; margin: 0 0 18px; }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     button {
@@ -27,14 +27,14 @@
       border: 1px solid #334155; border-radius: 12px; padding: 14px; margin-bottom: 14px;
       background: #1E293B; transition: all .25s;
     }
-    .tier-gi { border-color: #10B981; background: rgba(16,185,129,0.1); display: flex; justify-content: space-between; align-items: center; }
+    .tier-gi { border-color: #10B981; background: rgba(16,185,129,0.1); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
     .card {
       background: #0F172A; border: 1.5px solid #334155; border-radius: 10px; padding: 12px;
       transition: all .25s;
     }
-    .card h3 { margin: 0 0 4px; font-size: 15px; }
+    .card h3 { margin: 0 0 4px; font-size: 14.5px; }
     .card p { margin: 0; font-size: 12.5px; color: #94A3B8; }
     .wire {
       margin: 12px 0; text-align: center; font-size: 13px; font-weight: 600;
@@ -42,7 +42,7 @@
     }
     .narrator {
       border-left: 4px solid #38BDF8; background: #1E293B; border-radius: 8px;
-      padding: 14px 16px; font-size: 14px; line-height: 1.7; color: #E2E8F0;
+      padding: 14px 16px; font-size: 14px; line-height: 1.75; color: #E2E8F0;
     }
     .ok { color: #34D399 !important; }
     .warn { color: #FBBF24 !important; }
@@ -50,77 +50,77 @@
     .active-card { border-color: #38BDF8 !important; box-shadow: 0 0 0 1px #38BDF8; }
     .dead-card { border-color: #EF4444 !important; opacity: 0.4; }
     .hidden-card { border-style: dashed !important; opacity: 0.35; }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
-    .shake { animation: shake .28s ease-in-out 2; }
-    .tier-head { display: flex; justify-content: space-between; font-size: 12.5px; color: #94A3B8; margin-bottom: 10px; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+    .shake { animation: shake .26s ease-in-out 2; }
+    .tier-head { display: flex; justify-content: space-between; font-size: 12.5px; color: #94A3B8; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     code { background: #334155; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
   </style>
 </head>
 <body>
   <div class="app">
-    <h1>Day 001 交互实验室：亲手“弄死”勇者，看懂 UE5 玩法框架</h1>
-    <p class="sub">零依赖离线可运行 · 点下面 4 个按钮，看清 GameInstance / GameMode / GameState / PlayerController / Pawn 到底谁死谁活</p>
+    <h1>Day 001 交互演示：点 4 个游戏常见场景，看懂 UE5 玩法框架</h1>
+    <p class="sub">零依赖离线可运行 · 结合《英雄联盟》《GTA 5》与闯关游戏，亲手点一遍就能记住每个角色的分工</p>
 
     <div class="controls">
-      <button id="btn-kill">💀 击杀勇者（看复活）</button>
-      <button id="btn-tank">🚜 上坦克（看 Possess）</button>
-      <button id="btn-level">🚪 Open Level 切第二关</button>
-      <button id="btn-net">🌐 切联机客户端视角</button>
-      <button id="btn-reset" class="btn-reset">↺ 重置</button>
+      <button id="btn-kill">英雄阵亡（LOL 复活）</button>
+      <button id="btn-tank">按 F 上车（GTA 切换）</button>
+      <button id="btn-level">进入第二章（换地图）</button>
+      <button id="btn-net">切联机玩家电脑视角</button>
+      <button id="btn-reset" class="btn-reset">重置</button>
     </div>
 
     <div id="box-gi" class="tier tier-gi">
       <div>
-        <strong class="ok">UGameInstance</strong>
-        <span style="font-size:12.5px;color:#94A3B8;margin-left:8px;">直接继承 UObject · 挂在引擎本体，不属于任何关卡</span>
+        <strong class="ok">跨关记事本（GameInstance）</strong>
+        <span style="font-size:12.5px;color:#94A3B8;margin-left:8px;">打开游戏到关闭游戏一直都在，换地图不清空</span>
       </div>
       <div>
         <strong id="gi-gold" style="margin-right:10px;">金币: 500</strong>
-        <span id="gi-tag" class="ok" style="font-size:12.5px;">切关不灭</span>
+        <span id="gi-tag" class="ok" style="font-size:12.5px;">切关保留</span>
       </div>
     </div>
 
     <div id="world-wrap" class="tier">
       <div class="tier-head">
-        <span id="world-title">UWorld · 第 1 关（调用 Open Level 时整块销毁重建）</span>
-        <span id="net-badge" style="color:#38BDF8;">当前：单机 / 服务器视角</span>
+        <span id="world-title">当前地图 · 第 1 章（切换地图时，这一整块都会清场重建）</span>
+        <span id="net-badge" style="color:#38BDF8;">视角：单机 / 游戏服务器</span>
       </div>
 
       <div class="row">
         <div id="box-gm" class="card">
-          <h3>AGameModeBase</h3>
-          <p id="gm-status">本关规则裁判 · 待命</p>
+          <h3>本关规则书（GameMode）</h3>
+          <p id="gm-status">管胜负和复活 · 运行中</p>
         </div>
         <div id="box-gs" class="card">
-          <h3>AGameStateBase</h3>
-          <p id="gs-status">公开记分牌 3:1 · 同步中</p>
+          <h3>公开记分牌（GameState）</h3>
+          <p id="gs-status">全场比分 12:8 · 同步给全员</p>
         </div>
         <div id="box-pc" class="card active-card">
-          <h3 style="color:#38BDF8;">APlayerController</h3>
-          <p id="pc-status" class="ok">玩家本人 · 存活并接收键鼠</p>
+          <h3 style="color:#38BDF8;">玩家本人（PlayerController）</h3>
+          <p id="pc-status" class="ok">存活 · 接收键盘鼠标与菜单</p>
         </div>
       </div>
 
-      <div id="wire-bar" class="wire">⚡ PlayerController ── Possess（附身控制）──▶ 勇者 Character</div>
+      <div id="wire-bar" class="wire">玩家本人（PlayerController） ── 附身控制（Possess） ──▶ 角色（Character）</div>
 
       <div class="row">
         <div id="box-hero" class="card active-card">
-          <h3>勇者 Character</h3>
-          <p id="hero-status" class="ok">HP 100 · 当前被附身操控</p>
+          <h3>角色身体（Character）</h3>
+          <p id="hero-status" class="ok">血量 100 · 正在操控</p>
         </div>
         <div id="box-tank" class="card" style="opacity:.7">
-          <h3>坦克 Pawn</h3>
-          <p id="tank-status">空车停放中</p>
+          <h3>跑车 / 坦克（Pawn）</h3>
+          <p id="tank-status">停在路边，无人驾驶</p>
         </div>
         <div id="box-ui" class="card">
-          <h3>UMG 界面 / 菜单</h3>
-          <p id="ui-status">由 PlayerController 管理，按 ESC 可用</p>
+          <h3>屏幕菜单 / 商店（UMG）</h3>
+          <p id="ui-status">由玩家本人管理，随时可打开</p>
         </div>
       </div>
     </div>
 
     <div id="narrator" class="narrator">
-      点上方任意按钮开始实验：试着连续点「击杀勇者」「上坦克」「切第二关」「切客户端视角」，把四件事的因果一次看穿。
+      依次点击上面 4 个按钮，观察哪些模块会消失或重建、哪些模块一直稳稳留着。
     </div>
   </div>
 
@@ -132,47 +132,47 @@
 
     function render(msg) {
       $('gi-gold').textContent = `金币: ${gold}`;
-      $('world-title').textContent = `UWorld · 第 ${level} 关（调用 Open Level 时整块销毁重建）`;
-      $('net-badge').textContent = isClientView ? '当前：联机客户端视角' : '当前：单机 / 服务器视角';
-      $('btn-net').textContent = isClientView ? '🖥️ 切回服务器视角' : '🌐 切联机客户端视角';
+      $('world-title').textContent = `当前地图 · 第 ${level} 章（切换地图时，这一整块都会清场重建）`;
+      $('net-badge').textContent = isClientView ? '视角：联机玩家本地电脑' : '视角：单机 / 游戏服务器';
+      $('btn-net').textContent = isClientView ? '切回服务器视角' : '切联机玩家电脑视角';
 
       $('box-gm').className = 'card' + (isClientView ? ' hidden-card' : '');
       if (isClientView) {
-        $('gm-status').textContent = '客户端为空 (None) · 防外挂';
+        $('gm-status').textContent = '玩家电脑里不存在（防作弊）';
         $('gm-status').className = 'err';
         $('box-gs').className = 'card active-card';
-        $('gs-status').textContent = '比分 3:1 · 客户端 UI 只能读我!';
+        $('gs-status').textContent = '比分 12:8 · 屏幕界面读这里';
         $('gs-status').className = 'ok';
       } else {
         if (!timer) {
-          $('gm-status').textContent = '本关规则裁判 · 服务器在线';
+          $('gm-status').textContent = '管胜负和复活 · 运行中';
           $('gm-status').className = '';
         }
         $('box-gs').className = 'card';
-        $('gs-status').textContent = '公开记分牌 3:1 · 自动同步';
+        $('gs-status').textContent = '全场比分 12:8 · 同步给全员';
         $('gs-status').className = '';
       }
 
       if (!heroAlive) {
         $('box-hero').className = 'card dead-card';
-        $('hero-status').textContent = '已 DestroyActor 销毁';
+        $('hero-status').textContent = '已阵亡并销毁';
         $('hero-status').className = 'err';
       } else {
         $('box-hero').className = 'card' + (possessed === 'hero' ? ' active-card' : '');
         $('box-hero').style.opacity = possessed === 'hero' ? '1' : '0.75';
-        $('hero-status').textContent = possessed === 'hero' ? 'HP 100 · 当前被附身操控' : '原地待机（未附身）';
+        $('hero-status').textContent = possessed === 'hero' ? '血量 100 · 正在操控' : '在原地待机';
         $('hero-status').className = possessed === 'hero' ? 'ok' : '';
       }
 
       $('box-tank').className = 'card' + (possessed === 'tank' ? ' active-card' : '');
       $('box-tank').style.opacity = possessed === 'tank' ? '1' : '0.7';
-      $('tank-status').textContent = possessed === 'tank' ? '炮塔就绪 · 当前被附身操控' : '空车停放中';
+      $('tank-status').textContent = possessed === 'tank' ? '正在驾驶中' : '停在路边，无人驾驶';
       $('tank-status').className = possessed === 'tank' ? 'ok' : '';
 
       $('wire-bar').textContent =
-        possessed === 'hero' ? '⚡ PlayerController ── Possess（附身控制）──▶ 勇者 Character' :
-        possessed === 'tank' ? '⚡ PlayerController ── Possess（热切换肉身）──▶ 坦克 Pawn' :
-        '⏳ 肉身已销毁，但 PlayerController 稳稳活着！菜单与视角照常响应';
+        possessed === 'hero' ? '玩家本人（PlayerController） ── 附身控制（Possess） ──▶ 角色身体（Character）' :
+        possessed === 'tank' ? '玩家本人（PlayerController） ── 切换附身（Possess） ──▶ 跑车 / 坦克（Pawn）' :
+        '角色身体已销毁，但玩家本人（PlayerController）依然活着，菜单和商店照常可用';
 
       if (msg) $('narrator').innerHTML = msg;
     }
@@ -180,17 +180,17 @@
     $('btn-kill').onclick = () => {
       stop(); heroAlive = false; possessed = 'none'; shake($('box-hero'));
       let s = 3;
-      $('gm-status').textContent = `裁判倒计时 ${s} 秒后复活...`;
+      $('gm-status').textContent = `倒计时 ${s} 秒后复活...`;
       $('gm-status').className = 'warn';
-      $('ui-status').textContent = '屏幕变灰 · 但按 ESC 菜单照常打开';
-      render('💥 <strong>勇者阵亡并被 Destroy！</strong>如果你把复活倒计时写在勇者自己身上，此刻倒计时已经跟着火化了。现在勇者死了，但 <strong>PlayerController 还活着</strong>，由活着的 <strong>GameMode</strong> 计时 3 秒后生成新勇者并重新附身。');
+      $('ui-status').textContent = '屏幕变灰，但照样能开商店和菜单';
+      render('<strong>《英雄联盟》阵亡场景：</strong>英雄身体已经销毁，但因为<strong>玩家本人（PlayerController）</strong>独立在外面，所以你依然能看地图、开商店；同时由一直在线的<strong>本关规则书（GameMode）</strong>倒数 3 秒负责重生。');
       timer = setInterval(() => {
         s--;
-        if (s > 0) $('gm-status').textContent = `裁判倒计时 ${s} 秒后复活...`;
+        if (s > 0) $('gm-status').textContent = `倒计时 ${s} 秒后复活...`;
         else {
           stop(); heroAlive = true; possessed = 'hero';
-          $('ui-status').textContent = '由 PlayerController 管理，按 ESC 可用';
-          render('✨ <strong>3 秒到！</strong>GameMode 调了一句内置的 <code>RestartPlayer()</code>：找到出生点 → 生成新勇者 → 让原 PlayerController 重新 <code>Possess</code>，立刻恢复操控。');
+          $('ui-status').textContent = '由玩家本人管理，随时可打开';
+          render('<strong>3 秒结束，复活完成：</strong>规则书在出生点生成了新角色，再把你的 <code>PlayerController</code> 重新 <code>Possess</code> 连上去，立刻恢复操控。');
         }
       }, 900);
     };
@@ -200,29 +200,29 @@
       possessed = possessed === 'tank' ? 'hero' : 'tank';
       shake($(possessed === 'tank' ? 'box-tank' : 'box-hero'));
       render(possessed === 'tank'
-        ? '🚜 <strong>上车只要两步：</strong><code>UnPossess(勇者)</code> → <code>Possess(坦克)</code>。坦克只管自己怎么开，勇者蓝图里一行坦克代码都不用写。同理，把 <code>AIController</code> 换上来就能让 AI 接管这辆坦克！'
-        : '🏃 <strong>下车一样干净：</strong>灵魂切回勇者 Character，坦克熄火待命。');
+        ? '<strong>《GTA 5》上车场景：</strong>玩家本人离开主角身体，重新 <code>Possess</code> 附身到车上。车只管怎么开，人只管怎么跑，两边互不干扰。'
+        : '<strong>下车：</strong>玩家本人重新切回主角身体，车停在路边。');
     };
 
     $('btn-level').onclick = () => {
       stop(); level = level === 1 ? 2 : 1; gold += 150; heroAlive = true; possessed = 'hero';
       shake($('world-wrap'));
-      $('gi-tag').textContent = '纹丝不动 ✓';
-      render(`🚪 <strong>Open Level 切进第 ${level} 关！</strong>看整个 <code>UWorld</code> 框——里面的 GameMode、PlayerController、勇者、坦克全部连根销毁并重新生成；只有最上面继承自 <code>UObject</code> 的 <strong>GameInstance</strong> 不属于任何关卡，你的 <strong>${gold} 金币</strong>安全带进来了。`);
+      $('gi-tag').textContent = '完好保留';
+      render(`<strong>闯关换地图（进入第 ${level} 章）：</strong>旧地图里的规则书、玩家控制器、角色、车辆全部清空重建；只有最上面独立在地图之外的 <strong>GameInstance</strong> 没受影响，你的 <strong>${gold} 金币</strong>完整带进了下一章。`);
     };
 
     $('btn-net').onclick = () => {
       isClientView = !isClientView; shake($('box-gm'));
       render(isClientView
-        ? '🔒 <strong>联机客户端视角：</strong>看左边——<code>GameMode</code> 直接是 <code>None</code>！Epic 压根不把裁判逻辑下发给玩家电脑，防止外挂改胜负；客户端 UI 要读比分，统一找 <strong>GameState</strong>。'
-        : '🖥️ <strong>服务器视角：</strong>GameMode 坐镇服务器裁决胜负，算完写入 GameState 同步给所有人。');
+        ? '<strong>联机玩家电脑视角：</strong>为了防止玩家篡改规则作弊，<code>GameMode</code> 只跑在官方服务器上，玩家本地拿不到它；屏幕上的比分统一从公开的 <strong>GameState</strong> 读取。'
+        : '<strong>游戏服务器视角：</strong><code>GameMode</code> 在服务器上裁决胜负，算完把比分写进 <code>GameState</code> 同步给所有玩家。');
     };
 
     $('btn-reset').onclick = () => {
       stop(); level = 1; gold = 500; heroAlive = true; possessed = 'hero'; isClientView = false;
-      $('gi-tag').textContent = '切关不灭';
-      $('ui-status').textContent = '由 PlayerController 管理，按 ESC 可用';
-      render('↺ 已回到初始状态，继续点按钮试试吧！');
+      $('gi-tag').textContent = '切关保留';
+      $('ui-status').textContent = '由玩家本人管理，随时可打开';
+      render('已重置到第 1 章初始状态，可以重新点击上面 4 个按钮体验。');
     };
 
     render();
