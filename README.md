@@ -27,7 +27,7 @@ flowchart LR
 
 | 课次 | 更新日期 | 所属阶段 | 课程主题 | 配套原理图 |
 | :---: | :---: | :--- | :--- | :--- |
-| **Day 001** | 2026-12-10 | 阶段 1：玩法框架 | [玩法框架一次吃透：三层生命周期、Possess 控制链与 GameMode/GameState 分离](lessons/Day001_gameplay_framework_core.md) | [三层生命周期图](assets/day001_framework_layers.svg) · [拆分演化图](assets/day001_story_evolution.svg) |
+| **Day 001** | 2026-12-10 | 阶段 1：玩法框架 | [别背概念，先亲手“弄死”主角（玩法框架一次看穿）](lessons/Day001_gameplay_framework_core.md) | [交互模拟器](demos/day001_framework_sim.html) · [三层全景图](assets/day001_framework_layers.svg) · [拆分演化图](assets/day001_story_evolution.svg) |
 
 ---
 
@@ -40,5 +40,6 @@ UE_DAY/
 ├── SYLLABUS.md        # 4 大层级 · 12 阶段 · 45 天高密度 UE5 总课表
 ├── PROGRESS.json      # 自动化进度状态机
 ├── lessons/           # 每日完整课程讲义（Day001 ~ Day045）
+├── demos/             # 每课配套零依赖交互式 HTML 原理模拟器（双击直接玩）
 └── assets/            # 每课配套高清 SVG 原理架构图
 ```

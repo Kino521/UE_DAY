@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 001 交互模拟器 · UE5 Gameplay Framework</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #0F172A; color: #F8FAFC;
+      display: flex; justify-content: center;
+    }
+    .app { width: 100%; max-width: 860px; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .sub { font-size: 13px; color: #94A3B8; margin: 0 0 18px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    button {
+      border: 1px solid #334155; background: #1E293B; color: #F8FAFC;
+      padding: 9px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;
+      transition: all .18s;
+    }
+    button:hover { border-color: #38BDF8; background: #263549; }
+    .btn-reset { margin-left: auto; color: #94A3B8; }
+    .tier {
+      border: 1px solid #334155; border-radius: 12px; padding: 14px; margin-bottom: 14px;
+      background: #1E293B; transition: all .25s;
+    }
+    .tier-gi { border-color: #10B981; background: rgba(16,185,129,0.1); display: flex; justify-content: space-between; align-items: center; }
+    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+    .card {
+      background: #0F172A; border: 1.5px solid #334155; border-radius: 10px; padding: 12px;
+      transition: all .25s;
+    }
+    .card h3 { margin: 0 0 4px; font-size: 15px; }
+    .card p { margin: 0; font-size: 12.5px; color: #94A3B8; }
+    .wire {
+      margin: 12px 0; text-align: center; font-size: 13px; font-weight: 600;
+      padding: 8px; border-radius: 8px; background: rgba(56,189,248,0.15); color: #38BDF8;
+    }
+    .narrator {
+      border-left: 4px solid #38BDF8; background: #1E293B; border-radius: 8px;
+      padding: 14px 16px; font-size: 14px; line-height: 1.7; color: #E2E8F0;
+    }
+    .ok { color: #34D399 !important; }
+    .warn { color: #FBBF24 !important; }
+    .err { color: #F87171 !important; }
+    .active-card { border-color: #38BDF8 !important; box-shadow: 0 0 0 1px #38BDF8; }
+    .dead-card { border-color: #EF4444 !important; opacity: 0.4; }
+    .hidden-card { border-style: dashed !important; opacity: 0.35; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+    .shake { animation: shake .28s ease-in-out 2; }
+    .tier-head { display: flex; justify-content: space-between; font-size: 12.5px; color: #94A3B8; margin-bottom: 10px; }
+    code { background: #334155; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Day 001 交互实验室：亲手“弄死”勇者，看懂 UE5 玩法框架</h1>
+    <p class="sub">零依赖离线可运行 · 点下面 4 个按钮，看清 GameInstance / GameMode / GameState / PlayerController / Pawn 到底谁死谁活</p>
+
+    <div class="controls">
+      <button id="btn-kill">💀 击杀勇者（看复活）</button>
+      <button id="btn-tank">🚜 上坦克（看 Possess）</button>
+      <button id="btn-level">🚪 Open Level 切第二关</button>
+      <button id="btn-net">🌐 切联机客户端视角</button>
+      <button id="btn-reset" class="btn-reset">↺ 重置</button>
+    </div>
+
+    <div id="box-gi" class="tier tier-gi">
+      <div>
+        <strong class="ok">UGameInstance</strong>
+        <span style="font-size:12.5px;color:#94A3B8;margin-left:8px;">直接继承 UObject · 挂在引擎本体，不属于任何关卡</span>
+      </div>
+      <div>
+        <strong id="gi-gold" style="margin-right:10px;">金币: 500</strong>
+        <span id="gi-tag" class="ok" style="font-size:12.5px;">切关不灭</span>
+      </div>
+    </div>
+
+    <div id="world-wrap" class="tier">
+      <div class="tier-head">
+        <span id="world-title">UWorld · 第 1 关（调用 Open Level 时整块销毁重建）</span>
+        <span id="net-badge" style="color:#38BDF8;">当前：单机 / 服务器视角</span>
+      </div>
+
+      <div class="row">
+        <div id="box-gm" class="card">
+          <h3>AGameModeBase</h3>
+          <p id="gm-status">本关规则裁判 · 待命</p>
+        </div>
+        <div id="box-gs" class="card">
+          <h3>AGameStateBase</h3>
+          <p id="gs-status">公开记分牌 3:1 · 同步中</p>
+        </div>
+        <div id="box-pc" class="card active-card">
+          <h3 style="color:#38BDF8;">APlayerController</h3>
+          <p id="pc-status" class="ok">玩家本人 · 存活并接收键鼠</p>
+        </div>
+      </div>
+
+      <div id="wire-bar" class="wire">⚡ PlayerController ── Possess（附身控制）──▶ 勇者 Character</div>
+
+      <div class="row">
+        <div id="box-hero" class="card active-card">
+          <h3>勇者 Character</h3>
+          <p id="hero-status" class="ok">HP 100 · 当前被附身操控</p>
+        </div>
+        <div id="box-tank" class="card" style="opacity:.7">
+          <h3>坦克 Pawn</h3>
+          <p id="tank-status">空车停放中</p>
+        </div>
+        <div id="box-ui" class="card">
+          <h3>UMG 界面 / 菜单</h3>
+          <p id="ui-status">由 PlayerController 管理，按 ESC 可用</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="narrator" class="narrator">
+      点上方任意按钮开始实验：试着连续点「击杀勇者」「上坦克」「切第二关」「切客户端视角」，把四件事的因果一次看穿。
+    </div>
+  </div>
+
+  <script>
+    let level = 1, gold = 500, possessed = 'hero', heroAlive = true, isClientView = false, timer = null;
+    const $ = id => document.getElementById(id);
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+
+    function render(msg) {
+      $('gi-gold').textContent = `金币: ${gold}`;
+      $('world-title').textContent = `UWorld · 第 ${level} 关（调用 Open Level 时整块销毁重建）`;
+      $('net-badge').textContent = isClientView ? '当前：联机客户端视角' : '当前：单机 / 服务器视角';
+      $('btn-net').textContent = isClientView ? '🖥️ 切回服务器视角' : '🌐 切联机客户端视角';
+
+      $('box-gm').className = 'card' + (isClientView ? ' hidden-card' : '');
+      if (isClientView) {
+        $('gm-status').textContent = '客户端为空 (None) · 防外挂';
+        $('gm-status').className = 'err';
+        $('box-gs').className = 'card active-card';
+        $('gs-status').textContent = '比分 3:1 · 客户端 UI 只能读我!';
+        $('gs-status').className = 'ok';
+      } else {
+        if (!timer) {
+          $('gm-status').textContent = '本关规则裁判 · 服务器在线';
+          $('gm-status').className = '';
+        }
+        $('box-gs').className = 'card';
+        $('gs-status').textContent = '公开记分牌 3:1 · 自动同步';
+        $('gs-status').className = '';
+      }
+
+      if (!heroAlive) {
+        $('box-hero').className = 'card dead-card';
+        $('hero-status').textContent = '已 DestroyActor 销毁';
+        $('hero-status').className = 'err';
+      } else {
+        $('box-hero').className = 'card' + (possessed === 'hero' ? ' active-card' : '');
+        $('box-hero').style.opacity = possessed === 'hero' ? '1' : '0.75';
+        $('hero-status').textContent = possessed === 'hero' ? 'HP 100 · 当前被附身操控' : '原地待机（未附身）';
+        $('hero-status').className = possessed === 'hero' ? 'ok' : '';
+      }
+
+      $('box-tank').className = 'card' + (possessed === 'tank' ? ' active-card' : '');
+      $('box-tank').style.opacity = possessed === 'tank' ? '1' : '0.7';
+      $('tank-status').textContent = possessed === 'tank' ? '炮塔就绪 · 当前被附身操控' : '空车停放中';
+      $('tank-status').className = possessed === 'tank' ? 'ok' : '';
+
+      $('wire-bar').textContent =
+        possessed === 'hero' ? '⚡ PlayerController ── Possess（附身控制）──▶ 勇者 Character' :
+        possessed === 'tank' ? '⚡ PlayerController ── Possess（热切换肉身）──▶ 坦克 Pawn' :
+        '⏳ 肉身已销毁，但 PlayerController 稳稳活着！菜单与视角照常响应';
+
+      if (msg) $('narrator').innerHTML = msg;
+    }
+
+    $('btn-kill').onclick = () => {
+      stop(); heroAlive = false; possessed = 'none'; shake($('box-hero'));
+      let s = 3;
+      $('gm-status').textContent = `裁判倒计时 ${s} 秒后复活...`;
+      $('gm-status').className = 'warn';
+      $('ui-status').textContent = '屏幕变灰 · 但按 ESC 菜单照常打开';
+      render('💥 <strong>勇者阵亡并被 Destroy！</strong>如果你把复活倒计时写在勇者自己身上，此刻倒计时已经跟着火化了。现在勇者死了，但 <strong>PlayerController 还活着</strong>，由活着的 <strong>GameMode</strong> 计时 3 秒后生成新勇者并重新附身。');
+      timer = setInterval(() => {
+        s--;
+        if (s > 0) $('gm-status').textContent = `裁判倒计时 ${s} 秒后复活...`;
+        else {
+          stop(); heroAlive = true; possessed = 'hero';
+          $('ui-status').textContent = '由 PlayerController 管理，按 ESC 可用';
+          render('✨ <strong>3 秒到！</strong>GameMode 调了一句内置的 <code>RestartPlayer()</code>：找到出生点 → 生成新勇者 → 让原 PlayerController 重新 <code>Possess</code>，立刻恢复操控。');
+        }
+      }, 900);
+    };
+
+    $('btn-tank').onclick = () => {
+      stop(); if (!heroAlive) heroAlive = true;
+      possessed = possessed === 'tank' ? 'hero' : 'tank';
+      shake($(possessed === 'tank' ? 'box-tank' : 'box-hero'));
+      render(possessed === 'tank'
+        ? '🚜 <strong>上车只要两步：</strong><code>UnPossess(勇者)</code> → <code>Possess(坦克)</code>。坦克只管自己怎么开，勇者蓝图里一行坦克代码都不用写。同理，把 <code>AIController</code> 换上来就能让 AI 接管这辆坦克！'
+        : '🏃 <strong>下车一样干净：</strong>灵魂切回勇者 Character，坦克熄火待命。');
+    };
+
+    $('btn-level').onclick = () => {
+      stop(); level = level === 1 ? 2 : 1; gold += 150; heroAlive = true; possessed = 'hero';
+      shake($('world-wrap'));
+      $('gi-tag').textContent = '纹丝不动 ✓';
+      render(`🚪 <strong>Open Level 切进第 ${level} 关！</strong>看整个 <code>UWorld</code> 框——里面的 GameMode、PlayerController、勇者、坦克全部连根销毁并重新生成；只有最上面继承自 <code>UObject</code> 的 <strong>GameInstance</strong> 不属于任何关卡，你的 <strong>${gold} 金币</strong>安全带进来了。`);
+    };
+
+    $('btn-net').onclick = () => {
+      isClientView = !isClientView; shake($('box-gm'));
+      render(isClientView
+        ? '🔒 <strong>联机客户端视角：</strong>看左边——<code>GameMode</code> 直接是 <code>None</code>！Epic 压根不把裁判逻辑下发给玩家电脑，防止外挂改胜负；客户端 UI 要读比分，统一找 <strong>GameState</strong>。'
+        : '🖥️ <strong>服务器视角：</strong>GameMode 坐镇服务器裁决胜负，算完写入 GameState 同步给所有人。');
+    };
+
+    $('btn-reset').onclick = () => {
+      stop(); level = 1; gold = 500; heroAlive = true; possessed = 'hero'; isClientView = false;
+      $('gi-tag').textContent = '切关不灭';
+      $('ui-status').textContent = '由 PlayerController 管理，按 ESC 可用';
+      render('↺ 已回到初始状态，继续点按钮试试吧！');
+    };
+
+    render();
+  </script>
+</body>
+</html>

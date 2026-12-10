@@ -10,9 +10,10 @@
       "day": 1,
       "date": "2026-12-10",
       "stage": "第一层 · 阶段 1",
-      "title": "玩法框架一次吃透：三层生命周期、Possess 控制链与 GameMode/GameState 分离",
+      "title": "别背概念，先亲手“弄死”主角：一次看穿 UE5 玩法框架",
       "file": "lessons/Day001_gameplay_framework_core.md",
-      "running_example": "单套游戏类比：英雄联盟；快节奏高密度写法",
+      "demo": "demos/day001_framework_sim.html",
+      "running_example": "单套游戏类比：英雄联盟；三师合体自然口语 + 交互 HTML 模拟器",
       "assets": [
         "assets/day001_framework_layers.svg",
         "assets/day001_story_evolution.svg"
