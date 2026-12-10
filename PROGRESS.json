@@ -10,11 +10,12 @@
       "day": 1,
       "date": "2026-12-10",
       "stage": "第一层 · 阶段 1",
-      "title": "UE5 玩法框架全景：GameInstance / World / GameMode / PlayerController / Pawn 为什么这样分层",
+      "title": "一个勇者类，是怎么被“逼”成四个类的（Gameplay Framework）",
+      "running_example": "《勇者三关》；比喻体系：英雄联盟",
       "file": "lessons/Day001_gameplay_framework_overview.md",
       "assets": [
-        "assets/day001_framework_layers.svg",
-        "assets/day001_why_separate_comparison.svg"
+        "assets/day001_story_evolution.svg",
+        "assets/day001_framework_layers.svg"
       ]
     }
   ]
