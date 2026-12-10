@@ -6,16 +6,16 @@
 
 ## 第一层：玩法框架、物理、蓝图与 UI（Day 001 – Day 016）
 
-### 阶段 1：玩法框架总览与四大核心类逐个精讲（Day 001 – Day 004）
+### 阶段 1：玩法框架与世界关卡核心逐个精讲（Day 001 – Day 005）
 - **Day 001** (`day001_gameplay_framework_core`): 全景总览：用玩过的游戏看懂 UE5 玩法框架的 4 个核心角色
 - **Day 002** (`day002_playercontroller_and_aicontroller`): 单独精讲 `PlayerController` 与 `AIController`：按键流向、鼠标与输入模式、镜头管理、`Possess` 切载具与 AI 接管
-- **Day 003** (`day003_actor_pawn_character_component`): 单独精讲 `Actor`、`Pawn`、`Character` 与 `Component`：三代递进多出了什么能力？不同游戏物体该选哪一个？
-- **Day 004** (`day004_gamemode_gamestate_playerstate_gi`): 单独精讲 `GameMode`、`GameState`、`PlayerState` 与 `GameInstance`：出生点、回合规则、公开记分板、个人战绩与跨关数据边界
+- **Day 003** (`day003_actor_pawn_character_component`): 单独精讲 `Actor`、`Pawn`、`Character` 与 `Component`：三代递进多出了什么能力？不同游戏物体该选哪一个？含根组件、世界/相对坐标与父子挂接（武器挂手里、炮塔挂坦克）
+- **Day 004** (`day004_gamemode_gamestate_playerstate_gi`): 单独精讲 `GameMode`、`GameState`、`PlayerState` 与 `GameInstance`：回合规则、公开记分板、个人战绩与跨关数据边界
+- **Day 005** (`day005_world_level_blueprint_volumes`): 单独精讲 `World` 与 `Level`（关卡）：`.umap` 地图、`World Settings`、关卡蓝图 `Level Blueprint`（何时能用/何时禁用）、子关卡 `Sublevel / Level Instance` 与 `Volume` 体积（出生点、触发区、空气墙、边界 `KillZ`）
 
-### 阶段 2：资产数据、空间坐标与 Chaos 物理碰撞（Day 005 – Day 009）
-- **Day 005** (`day005_asset_references_and_memory`): 资产与内存真相：硬引用 vs 软引用、引用链雪崩、`Size Map` 排查与 `Redirector`
-- **Day 006** (`day006_data_driven_datatable_dataasset`): 数据驱动开发：`DataTable`、`DataAsset`、`CurveTable` 怎么让改数值不改逻辑
-- **Day 007** (`day007_transforms_and_attachments`): 三维空间与父子挂接：`Root Component`、世界坐标 vs 相对坐标（武器挂手里、炮塔挂坦克上）
+### 阶段 2：资产数据与 Chaos 物理碰撞（Day 006 – Day 009）
+- **Day 006** (`day006_asset_references_and_memory`): 资产与内存真相：硬引用 vs 软引用、引用链雪崩、`Size Map` 排查与 `Redirector`
+- **Day 007** (`day007_data_driven_datatable_dataasset`): 数据驱动开发：`DataTable`、`DataAsset`、`CurveTable` 怎么让改数值不改逻辑
 - **Day 008** (`day008_chaos_collision_and_traces`): Chaos 碰撞与空间检测：`Ignore / Overlap / Block` 响应矩阵、`LineTrace` 射线（枪械/交互瞄准）与范围扫描
 - **Day 009** (`day009_physics_materials_ragdoll_destruction`): 物理模拟进阶：刚体物理、物理材质（脚步声/弹道反馈）、物理约束、布娃娃 `Ragdoll` 与 Chaos 破碎
 
@@ -48,7 +48,7 @@
 ### 阶段 7：材质渲染、次世代大世界、特效与音频（Day 024 – Day 029）
 - **Day 024** (`day024_pbr_materials_instances_mpc`): PBR 物理材质与工程化：母材质 → 材质实例、运行时动态材质（受击/溶解）与全局参数 `MPC`
 - **Day 025** (`day025_post_process_and_nanite`): 屏幕后处理与 `Nanite` 虚拟微多边形：后处理调色/描边、`Nanite` 原理与适用边界
-- **Day 026** (`day026_lumen_and_vsm`): `Lumen` 实时全局光照与 `VSM` 虚拟阴影：动态光反弹原理、漏光排查与性能权衡
+- **Day 026** (`day026_lighting_lumen_and_vsm`): 灯光基础（太阳光/点光源/聚光灯/天空光/大气雾）、`Lumen` 实时全局光照与 `VSM` 虚拟阴影：原理、漏光排查与性能权衡
 - **Day 027** (`day027_world_partition_pcg_landscape`): 大世界构建基座：`World Partition` 空间流送、`HLOD`、`Data Layers`、地形与 `PCG` 程序化生成
 - **Day 028** (`day028_niagara_particle_system`): `Niagara` 粒子特效全解：CPU vs GPU 粒子、刀光拖尾 `Ribbon`、碰撞事件回传与蓝图联动
 - **Day 029** (`day029_metasounds_and_sequencer`): 听觉与电影过场：`MetaSounds` 程序化音频（动态混音/脚步声）与 `Sequencer` 实时过场无缝衔接

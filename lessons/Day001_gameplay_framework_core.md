@@ -151,4 +151,4 @@ sequenceDiagram
 ---
 
 ## 明日预告（Day 002）
-今天先搭好了全局地图，接下来三天我们把这几个核心角色**逐个拆开单独精讲**！明天先讲最先接管你键盘鼠标的 **`PlayerController` 与 `AIController`**：按键怎么流向角色、鼠标指针和游戏视角怎么切换、以及怎么一键接管载具或 AI 队友。
+今天先搭好了全局地图，接下来四天我们把玩法框架和关卡世界**逐个拆开单独精讲**（Day 002 `PlayerController/AIController` → Day 003 `Actor/Pawn/Character/Component` → Day 004 `GameMode/GameState/GameInstance` → Day 005 `World/Level/Level Blueprint/Volume`）。明天先讲最先接管你键盘鼠标的 **`PlayerController` 与 `AIController`**。
