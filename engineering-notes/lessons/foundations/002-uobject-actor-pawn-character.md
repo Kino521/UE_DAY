@@ -1,8 +1,8 @@
 # 第 2 课 · UObject → Actor → Pawn → Character
 
-UE5 开放式进阶课程 · 基础第 2 课 · 原文 2026-12-08 补录 · 2026-12-16 迁移至 UE_DAY
+UE5 基础架构 · 历史讲义 · 2026-12-08 补录
 
-[第 1 课（原始讲义）](https://github.com/Kino521/UE5-Engineering-Notes/blob/main/lessons/foundations/001-actor-and-component.md)介绍了 **Actor / Component** 的基本概念。今天把 UE 里最重要的一条“类关系主干”串起来：
+[第 1 课](001-actor-and-component.md)介绍了 **Actor / Component** 的基本概念。今天把 UE 里最重要的一条“类关系主干”串起来：
 
 ```text
 UObject
@@ -13,12 +13,6 @@ APawn
   ↓
 ACharacter
 ```
-
-![图1：UObject、Actor、Pawn、Character能力递进关系](../../../assets/advanced/002-uobject-hierarchy.svg)
-
-*图1 · 对象类型是能力递进，而不是功能越多越好。（本课自绘原理图，非编辑器截图）*
-
-**交互练习：** [控制权 Possess 切换模拟器（可下载 HTML 离线打开）](../../../demos/advanced/002-pawn-possession.html)。
 
 Epic 当前文档中，`AActor` 直接继承自 `UObject`，`APawn` 继承自 `AActor`，`ACharacter` 再继承自 `APawn`。理解这条继承链之后，你以后看到 UE C++ 类名，会更容易判断它“能不能放进场景”“能不能被玩家控制”“是不是已经自带角色移动系统”。 [AActor · UE 5.8 API](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AActor?application_version=5.8) · [APawn · UE 5.8 API](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/APawn?application_version=5.8) · [ACharacter · UE 5.8 API](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/ACharacter?application_version=5.8)
 
@@ -160,10 +154,6 @@ Pawn = 游戏世界中的“可控制实体”
 ```
 
 ---
-
-![图2：PlayerController从人物切换到汽车的控制关系](../../../assets/advanced/002-possession-swap.svg)
-
-*图2 · 切换控制对象不等于销毁原来的角色；这是教学示意图。*
 
 ## 四、Controller 和 Pawn 为什么分开？
 
@@ -567,12 +557,3 @@ Character = 为典型人物准备的Pawn
 ## 配套官方视频
 
 读完汽车换乘的例子后，留意视频中 Controller、角色和 HUD 各自负责哪一部分。Epic 教学团队使用 UE 5.0 演示了这几类对象在 Gameplay Framework 中的配合。[Begin Play · Gameplay](https://dev.epicgames.com/community/learning/tutorials/l21z/unreal-engine-begin-play-gameplay)
-
-
----
-
-## UE_DAY 归档说明
-
-本课从先前已经发布的基础进阶第 2 课迁移至 UE_DAY 的**独立开放式进阶目录**，不属于 UE_DAY 的 Day002，也不改变原 50 天课表。原课程的解释、类关系、蓝图练习、源码入口和 Epic 学习视频均保留；新增两张自绘 SVG 与一个离线交互模拟器。2026-12-16 已完成仓库内容与链接核对；编辑器实践、真机表现未在本次迁移中重新实测，不将“发布”视为“已掌握”。
-
-[返回开放式进阶目录](../README.md) · [查看独立进度](../../../ADVANCED_PROGRESS.md)

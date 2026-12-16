@@ -1,0 +1,65 @@
+# UE5 进阶课程目录
+
+[返回仓库首页](../README.md)
+
+课程按技术模块归档，课号沿用原系列。首次阅读可以从第 1 课开始，也可以按模块查找工程问题。
+
+## 基础架构
+
+| 课次 | 主题 | 状态 |
+| --- | --- | --- |
+| 1 | [Actor 和 Component 到底是什么](foundations/001-actor-and-component.md) | 已补录 · 2026-12-08 |
+| 2 | [UObject → Actor → Pawn → Character](foundations/002-uobject-actor-pawn-character.md) | 已补录 · 2026-12-08 |
+| 3 | [输入系统——为什么按下 W，角色会向前走？](foundations/003-enhanced-input-character-movement.md) | 已补录 · 2026-12-08 |
+| 4 | [GameMode——点击 Play 后，UE 为什么知道要生成哪个角色？](foundations/004-gamemode-default-pawn-player-start.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/setting-up-a-game-mode-in-unreal-engine) · [官方视频（UE 4.8）](https://www.youtube.com/watch?v=r2flZ-rqQ2k) | 已补录 · 2026-12-09 |
+| 5 | [Class、Object、Reference——Blueprint 里最容易混淆的三个概念](foundations/005-blueprint-class-object-reference.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/unreal-engine/blueprint-communications-in-unreal-engine?lang=zh-CN) · [官方视频（UE 4.2）](https://www.youtube.com/watch?v=xu7ymhN_7Lo) | 已补录 · 2026-12-09 |
+| 6 | [Hard Reference、Soft Reference 与 Reference Viewer](foundations/006-hard-soft-references-reference-viewer.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/unreal-engine/reference-viewer-in-unreal-engine?lang=zh-CN) · [官方视频（UE 4.25）](https://www.youtube.com/watch?v=K0ENnLV19Cw&t=933s) | 已补录 · 2026-12-10 |
+| 7 | [从 StaticMesh 到屏幕像素——UE 到底是怎么把一个 Cube 画出来的？](foundations/007-static-mesh-to-screen.md) · [Epic 网格绘制管线（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/mesh-drawing-pipeline-in-unreal-engine?application_version=5.8) · [官方视频（UE 4.22）](https://www.youtube.com/watch?v=UJ6f1pm_sdU) | 已补录（重整理版） · 2026-12-15 |
+| 8 | [Vertex Shader、Pixel Shader、Draw Call 与 PSO](foundations/008-vertex-pixel-shader-draw-call-pso.md) · [Epic Shader Development（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/shader-development-in-unreal-engine?application_version=5.8) · [官方视频：Shader Stuttering](https://www.youtube.com/live/i35yf-wh3Bs) | 已补录（重整理版） · 2026-12-15 |
+| 9 | [Game Thread、Render Thread、RHI Thread、GPU 到底谁在干什么？](foundations/009-game-render-rhi-gpu-threads.md) · [Epic Threaded Rendering（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=vnbARZHccpQ) | 已补录（重整理版） · 2026-12-15 |
+| 10 | [UE5 如何设计调试体系？从两条相同的初始化日志说起](foundations/010-debugging-tools.md) · [Epic Asserts（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/asserts-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=C-AjCqjKRSs) | 已补录（架构推导版） · 2026-12-16 |
+
+## 渲染
+
+第 121 课介绍了着色器与管线状态对象（PSO）。第 122 课从这里接着问：当 UE 发起一次绘制，哪些工作由 RHI 描述，哪些工作由 Vulkan 后端完成？
+
+| 课次 | 主题 | 状态 |
+| --- | --- | --- |
+| 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
+| 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
+| 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
+
+## Pak 专项
+
+[十课路线与实验记录](packaging/PAK_SERIES.md)
+
+| 课次 | 主题 | 状态 |
+| --- | --- | --- |
+| 125 | [假如让你从零发明 Pak](packaging/125-platform-file.md) | 已发布 · 2026-12-14 · 连续案例版 |
+| 126 | [30 万个文件，怎么找到那 9 个字节？](packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 · 连续案例版 |
+| 127 | [游戏没重启，新下载的文件怎么就能读了？](packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15 · 连续案例版 |
+| 128 | [两个 Version.txt，谁说了算？](packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 连续案例版 |
+| 129 | [补丁变小了，进地图怎么反而更卡了？](packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 连续案例版 |
+
+## 材质专项
+
+[材质第一课 · 追踪一个像素](materials/trace-a-pixel/README.md)（已发布，先修实验，正文约 20 分钟）。
+
+[材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](materials/EX01-two-cubes-one-material.md)（已发布，独立实验）。
+
+[材质专项 M01–M12 · 从两个立方体到一座材质展厅](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。M01–M12 尚未发布。
+
+## 关卡专题
+
+独立于每日进阶主线的 W01–W06 课程，先理解 World/Level，再研读切关、流式加载、World Partition 与移动端地图资源。
+
+| 课次 | 主题 | 状态 |
+| --- | --- | --- |
+| W01 | [UWorld、ULevel 与关卡加载架构：为什么打开地图不等于游戏已经开始？](world/001-world-level-loading-architecture.md) | 已发布 · 2026-12-15 |
+| W02 | [OpenLevel 与 LoadMap：为什么切关要重建游戏世界？](world/002-openlevel-loadmap-lifecycle.md) | 已发布 · 2026-12-15 |
+| W03 | [Seamless Travel：多人切关如何保留连接与状态？](world/003-seamless-travel-network-lifecycle.md) | 已发布 · 2026-12-15 |
+| W04 | [Level Streaming：为什么加载完成不等于关卡可以进入？](world/004-level-streaming-state-lifecycle.md) | 已发布 · 2026-12-15 |
+| W05 | [World Partition：开放世界怎样自动决定加载哪些内容？](world/005-world-partition-runtime-streaming.md) | 已发布 · 2026-12-15 |
+| W06 | [Cook、Pak、IoStore 与 Android：为什么手机上加载不了地图？](world/006-map-cook-pak-iostore-android.md) | 已发布 · 2026-12-15 |
+
+[学习进度与知识体系](../PROGRESS.md)
