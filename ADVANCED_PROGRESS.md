@@ -8,7 +8,6 @@
 - 当前已确认最近发布：**第 129 课**（2026-12-16）。
 - **下一课：第 130 课**《加密了，为什么还要签名？》。第 130–134 课仍以[Pak 课程计划](engineering-notes/lessons/packaging/PAK_SERIES.md)为准，未发布前不得计入正文。
 - 用户实际学习完成与掌握：未确认。
-- **第 3、4 课配套资料补全（2026-12-16）**：每课新增 2 张自绘中文 SVG 和 1 个可离线打开的交互 HTML，正文和目录已经互相链接；教学模拟并非 UE Editor 实测。
 
 | 课程范围 | 已归档状态 | 链接 |
 | --- | --- | --- |
@@ -18,7 +17,7 @@
 | 125–129 Pak | 已迁入 | [Pak 连载](engineering-notes/lessons/packaging/PAK_SERIES.md) |
 | 130–134 Pak | 仅课纲，未发布正文 | [课表](engineering-notes/lessons/packaging/PAK_SERIES.md) |
 | W01–W06 关卡独立专题 | 已迁入 | [World 专题](engineering-notes/lessons/README.md#关卡专题) |
-| 材质 EX01、《追踪一个像素》 | 已迁入正文及大多数资源 | [材质目录](engineering-notes/lessons/README.md#材质专项) |
+| 材质 EX01、《追踪一个像素》 | 已迁入正文及全部配套资源 | [材质目录](engineering-notes/lessons/README.md#材质专项) |
 | 材质 M01–M12 | 仅课纲，未发布正文 | [计划](engineering-notes/lessons/materials/MATERIAL_SERIES.md) |
 
-[本次迁移文件清单及大文件例外](engineering-notes/MIGRATION_STATUS.md)。
+[全部 68 个历史文件的迁移记录](engineering-notes/MIGRATION_STATUS.md)。

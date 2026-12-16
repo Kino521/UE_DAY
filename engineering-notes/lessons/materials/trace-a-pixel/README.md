@@ -1,8 +1,8 @@
 # UE5 材质第一课 · 追踪一个像素
 
-[材质专项](../MATERIAL_SERIES.md) · [下载离线互动版](pixel-lab.html?raw=true) · [阅读 PDF](https://github.com/Kino521/UE5-Engineering-Notes/blob/main/lessons/materials/trace-a-pixel/trace-a-pixel.pdf) · [下载讲义与实验源码](https://github.com/Kino521/UE5-Engineering-Notes/blob/main/lessons/materials/trace-a-pixel/pixel-lab.zip) · [复现实验](experiments.md)
+[材质专项](../MATERIAL_SERIES.md) · [下载离线互动版](pixel-lab.html?raw=true) · [阅读 PDF](trace-a-pixel.pdf) · [下载讲义与实验源码](pixel-lab.zip?raw=true) · [复现实验](experiments.md)
 
-说明：**PDF 与 ZIP 原始二进制文件因本次连接器的大文件写入限制暂时仍在旧仓库**，以上两项链接直接指向原文件；其余图、互动 HTML 与源码已迁入 UE_DAY。互动版下载后用浏览器打开。想先动手的话，试试第 1 节的关灯实验。
+互动版下载后用浏览器打开。想先动手的话，试试第 1 节的关灯实验。
 
 先看一盏灯怎样改变屏幕上的数值，再去编译一小段着色器。正文约 20 分钟，编辑器实验另需约 15 分钟。
 
