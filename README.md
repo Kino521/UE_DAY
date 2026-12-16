@@ -5,6 +5,18 @@
 
 ---
 
+## 开放式 UE5 源码进阶连载（不限 50 天）
+
+**这是与下方 Day001–Day050 不同的一条课程线。** 持续沿原有基础/进阶连载编号讲授，每天北京时间 08:00 生成并尝试上传；历史课程分批迁入，不因为切换 Git 仓库而从 Day002 重排。
+
+- [开放式进阶课程目录](lessons/advanced/README.md)
+- [开放式课程归档与迁移进度](ADVANCED_PROGRESS.md)
+- **已迁入：** [第 2 课 · UObject → Actor → Pawn → Character](lessons/advanced/foundations/002-uobject-actor-pawn-character.md)，附两张类关系 SVG 和[离线控制器演示](demos/advanced/002-pawn-possession.html)。
+
+以下内容仍是原来独立的 50 天体系及其历史进度，不因为本次迁移改变。
+
+---
+
 ## 学习进度总览
 
 - **当前进度**：`1 / 50` 天（`2.0%`）
