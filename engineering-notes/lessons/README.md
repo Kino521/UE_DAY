@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | 1 | [Actor 和 Component 到底是什么](foundations/001-actor-and-component.md) | 已补录 · 2026-12-08 |
 | 2 | [UObject → Actor → Pawn → Character](foundations/002-uobject-actor-pawn-character.md) | 已补录 · 2026-12-08 |
-| 3 | [输入系统——为什么按下 W，角色会向前走？](foundations/003-enhanced-input-character-movement.md) | 已补录 · 2026-12-08 |
-| 4 | [GameMode——点击 Play 后，UE 为什么知道要生成哪个角色？](foundations/004-gamemode-default-pawn-player-start.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/setting-up-a-game-mode-in-unreal-engine) · [官方视频（UE 4.8）](https://www.youtube.com/watch?v=r2flZ-rqQ2k) | 已补录 · 2026-12-09 |
+| 3 | [输入系统——为什么按下 W，角色会向前走？](foundations/003-enhanced-input-character-movement.md) · [交互实验](../demos/advanced/003-enhanced-input-lab.html) | 已补录 · 2026-12-08 |
+| 4 | [GameMode——点击 Play 后，UE 为什么知道要生成哪个角色？](foundations/004-gamemode-default-pawn-player-start.md) · [交互实验](../demos/advanced/004-gamemode-spawn-lab.html) · [Epic 图文教程](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/setting-up-a-game-mode-in-unreal-engine) · [官方视频（UE 4.8）](https://www.youtube.com/watch?v=r2flZ-rqQ2k) | 已补录 · 2026-12-09 |
 | 5 | [Class、Object、Reference——Blueprint 里最容易混淆的三个概念](foundations/005-blueprint-class-object-reference.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/unreal-engine/blueprint-communications-in-unreal-engine?lang=zh-CN) · [官方视频（UE 4.2）](https://www.youtube.com/watch?v=xu7ymhN_7Lo) | 已补录 · 2026-12-09 |
 | 6 | [Hard Reference、Soft Reference 与 Reference Viewer](foundations/006-hard-soft-references-reference-viewer.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/unreal-engine/reference-viewer-in-unreal-engine?lang=zh-CN) · [官方视频（UE 4.25）](https://www.youtube.com/watch?v=K0ENnLV19Cw&t=933s) | 已补录 · 2026-12-10 |
 | 7 | [从 StaticMesh 到屏幕像素——UE 到底是怎么把一个 Cube 画出来的？](foundations/007-static-mesh-to-screen.md) · [Epic 网格绘制管线（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/mesh-drawing-pipeline-in-unreal-engine?application_version=5.8) · [官方视频（UE 4.22）](https://www.youtube.com/watch?v=UJ6f1pm_sdU) | 已补录（重整理版） · 2026-12-15 |
