@@ -70,7 +70,7 @@ function render(){
 function note(s){history.push("• "+s);render()}
 function current(){return cubes.find(x=>x.id===selected)}
 function invalidate(s){phase=0;note(s+"（本模拟从状态更新阶段重新演示。）")}
-el("add").onclick=function(){idCounter++;cubes.push({id:idCounter,name:"Actor "+String.fromCharCode(65+Math.min(idCounter,25)),color:"#b88b3b",visible:true});selected=idCounter;invalidate("增加一个新 Actor，共享的 SM_Cube 资源没有因此复制。")};
+el("add").onclick=function(){idCounter++;cubes.push({id:idCounter,name:"Actor "+String.fromCharCode(64+Math.min(idCounter,26)),color:"#b88b3b",visible:true});selected=idCounter;invalidate("增加一个新 Actor，共享的 SM_Cube 资源没有因此复制。")};
 el("color").onclick=function(){const c=current();if(!c)return note("没有选中实例。");c.color=c.color==="#ca5353"?"#3b75ba":c.color==="#3b75ba"?"#ca5353":"#3b75ba";invalidate(c.name+" 只覆盖自己的材质颜色，其他实例不变。")};
 el("visible").onclick=function(){const c=current();if(!c)return note("没有选中实例。");c.visible=!c.visible;invalidate(c.name+" 现在"+(c.visible?"显示":"隐藏")+"，共享网格资产仍然存在。")};
 el("remove").onclick=function(){const c=current();if(!c)return note("没有选中实例。");cubes=cubes.filter(x=>x.id!==c.id);selected=cubes.length?cubes[0].id:null;invalidate("删除 "+c.name+" 的实例；不意味着共享 Mesh 资产被删除。")};
