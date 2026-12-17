@@ -29,6 +29,8 @@
 | 12 | [RDG：为什么 UE5 不让每个 Pass 自己管理所有 GPU 纹理？](rendering/012-rdg-render-dependency-graph.md) · [交互实验](../demos/advanced/012-rdg-dependency-memory-lab.html) · [Epic 官方 RDG 文档](https://dev.epicgames.com/documentation/en-us/unreal-engine/render-dependency-graph-in-unreal-engine?application_version=5.8) | **历史主题重建版** · 2026-12-17 · 原文未找回 |
 | 13 | [Global Shader / RDG Compute：为什么 GPU 计算不一定要经过 Material？](rendering/013-global-shader-compute-rdg.md) · [离线交互](../demos/advanced/013-global-shader-dispatch-lab.html) | **新编衔接稿** · 2026-12-17 · 原历史主题未查明 |
 | 14 | [GPU Readback：为什么读一个像素也可能卡顿？](rendering/014-gpu-readback-sync-async.md) · [离线交互](../demos/advanced/014-gpu-readback-latency-lab.html) | **新编衔接稿** · 2026-12-17 · 原历史主题未查明 |
+| 15 | [Texture Streaming：为什么地面先糊后清晰？](rendering/015-texture-streaming-mip-budget.md) · [交互实验](../demos/advanced/015-texture-streaming-budget-lab.html) | **新编衔接稿，历史原题未知** · 2026-12-17 |
+| 16 | [Streaming Virtual Texturing：为什么超大贴图按 Tile 加载？](rendering/016-streaming-virtual-texturing-tile-pool.md) · [交互实验](../demos/advanced/016-virtual-texture-tile-cache-lab.html) | **新编衔接稿，历史原题未知** · 2026-12-17 |
 
 ### 第 122 课起的渲染进阶
 

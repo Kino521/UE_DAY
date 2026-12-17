@@ -21,7 +21,8 @@
 
 - **第 011–012 课**：原始完整 Markdown 未从历史仓库找回，但可从旧对话确认第 11 课是 RHI、第 12 课是 RDG；于 2026-12-17 按官方资料重建并新建独立讲义。**这些是新写的重建版，不是原文迁移**：[第 11 课](lessons/rendering/011-rhi-render-hardware-interface.md) · [第 12 课](lessons/rendering/012-rdg-render-dependency-graph.md)。
 - **第 013–014 课**：原始历史课程主题和原文均未核实。2026-12-17 新写了 [第13课 Global Shader/Compute](lessons/rendering/013-global-shader-compute-rdg.md) 和 [第14课 GPU Readback](lessons/rendering/014-gpu-readback-sync-async.md) 作为承接 RDG 的**新衔接讲义**，附 SVG 和 HTML；它们**不是原主题恢复、不是原文迁移**。未来如果找到原课，可另行核对。
-- **第 015–121 课**：原仓库仍缺少这些课次对应的完整 Markdown，且尚未逐课确认原主题与具体讲义。不能凭课号猜测课程内容，也不标记为已迁入。
+- **第 015–016 课**：原始主题与全文均未核实。新写了 [Texture Streaming](lessons/rendering/015-texture-streaming-mip-budget.md) 和 [Streaming Virtual Texturing](lessons/rendering/016-streaming-virtual-texturing-tile-pool.md) 两节自绘图文、离线实验的衔接课；**不代表历史课程原题或原文恢复**，不属于 50 天体系的 Day015/016。
+- **第 017–121 课**：原仓库仍缺少完整 Markdown，历史主题也未逐课核实。不能凭课号猜测历史内容，不计为已恢复。
 - **第 130–134 课**：旧仓库只有[Pak 专项课纲](lessons/packaging/PAK_SERIES.md)，还不是正式已发布讲义。
 - **M01–M12**：属于[材质专项课纲](lessons/materials/MATERIAL_SERIES.md)，不计作已发布正文。
 - 原有 UE_DAY 的 Day001–Day050 课纲属于另一套独立学习体系；该套仅 Day001 已正式发布。
