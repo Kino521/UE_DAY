@@ -28,6 +28,8 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | 基础架构 | 10 | [UE5 如何设计调试体系？从两条相同的初始化日志说起](lessons/foundations/010-debugging-tools.md) · [Epic Asserts（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/asserts-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=C-AjCqjKRSs) | 已补录（架构推导版） · 2026-12-16 |
 | 历史渲染主题重建 | 11 | [RHI：跨平台渲染硬件接口](lessons/rendering/011-rhi-render-hardware-interface.md) · [离线交互](demos/advanced/011-rhi-backend-lab.html) | **重建版** · 2026-12-17 · 原文未找回 |
 | 历史渲染主题重建 | 12 | [RDG：渲染依赖图与资源生命周期](lessons/rendering/012-rdg-render-dependency-graph.md) · [离线交互](demos/advanced/012-rdg-dependency-memory-lab.html) | **重建版** · 2026-12-17 · 原文未找回 |
+| 新编衔接专题（原历史主题待查） | 13 | [Global Shader / RDG Compute：为什么不让 Material 承担所有 GPU 计算？](lessons/rendering/013-global-shader-compute-rdg.md) · [交互模拟](demos/advanced/013-global-shader-dispatch-lab.html) | **新编，不是历史原文** · 2026-12-17 |
+| 新编衔接专题（原历史主题待查） | 14 | [GPU Readback：为什么读一个像素也可能卡顿？](lessons/rendering/014-gpu-readback-sync-async.md) · [交互模拟](demos/advanced/014-gpu-readback-latency-lab.html) | **新编，不是历史原文** · 2026-12-17 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |

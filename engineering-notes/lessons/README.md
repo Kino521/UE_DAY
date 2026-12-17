@@ -21,12 +21,14 @@
 
 ## 渲染
 
-**历史课程补录：** 第 11、12 课的原主题已从聊天历史核实，但原始完整 Markdown 不在源仓库。下面两篇是对照 UE5.8 官方资料重建的讲义（非原文恢复），分别讲 RHI 基础契约及 RDG 的资源依赖。第 122 课则进一步深入 RHI 与 Vulkan 后端的具体职责，不因主题重叠而覆盖旧文。
+**历史课程补录：** 第 11、12 课的主题可从历史对话核实，但原始 Markdown 未找回；因此现有两篇是按官方资料重建的讲义。**第 13、14 课历史主题和原稿目前都无法核实**，以下新增的 Global Shader / GPU Readback 是根据 RDG 后续知识关系设计的**新编衔接稿**，不能当作历史课原文或原主题恢复。它们也不是 UE_DAY 的 Day013/Day014。第 122 课则继续深入 RHI/Vulkan 的工程职责。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
 | 11 | [RHI：为什么同一渲染器能驱动 D3D12、Vulkan 与 Metal？](rendering/011-rhi-render-hardware-interface.md) · [交互实验](../demos/advanced/011-rhi-backend-lab.html) · [Epic 官方 RHI 视频](https://dev.epicgames.com/community/learning/tutorials/7Ox6/unreal-engine-new-gpu-profiler-and-rhi-submission-pipeline) | **历史主题重建版** · 2026-12-17 · 原文未找回 |
 | 12 | [RDG：为什么 UE5 不让每个 Pass 自己管理所有 GPU 纹理？](rendering/012-rdg-render-dependency-graph.md) · [交互实验](../demos/advanced/012-rdg-dependency-memory-lab.html) · [Epic 官方 RDG 文档](https://dev.epicgames.com/documentation/en-us/unreal-engine/render-dependency-graph-in-unreal-engine?application_version=5.8) | **历史主题重建版** · 2026-12-17 · 原文未找回 |
+| 13 | [Global Shader / RDG Compute：为什么 GPU 计算不一定要经过 Material？](rendering/013-global-shader-compute-rdg.md) · [离线交互](../demos/advanced/013-global-shader-dispatch-lab.html) | **新编衔接稿** · 2026-12-17 · 原历史主题未查明 |
+| 14 | [GPU Readback：为什么读一个像素也可能卡顿？](rendering/014-gpu-readback-sync-async.md) · [离线交互](../demos/advanced/014-gpu-readback-latency-lab.html) | **新编衔接稿** · 2026-12-17 · 原历史主题未查明 |
 
 ### 第 122 课起的渲染进阶
 
