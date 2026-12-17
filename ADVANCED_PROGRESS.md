@@ -8,6 +8,7 @@
 - 当前已确认最近发布：**第 130 课**（2026-12-17）。
 - **下一课：第 131 课**《从零写一个自己的 Pak 分析工具》。第 131–134 课仍以[Pak 课程计划](engineering-notes/lessons/packaging/PAK_SERIES.md)为准，未发布前不得计入正文。
 - 用户实际学习完成与掌握：未确认。
+- **历史第 11、12 课重建（2026-12-17）**：主题分别为 RHI、RDG，经历史对话确认；原讲义全文未能找回，已依 UE5.8 官方资料新建明确标注的“历史主题重建版”，每课附两张自绘 SVG、1 个可离线互动 HTML、阅读入口、实践与复盘。**仅记录讲义已提交，不代表复原原文，也不代表已实际学会。**
 - **基础第 9、10 课配套图文与交互实验（2026-12-17）**：每课补两张中文自绘 SVG 与一份可离线使用的交互 HTML，已更新课程正文与索引；所有性能数字和宏行为均为明示的教学模型，尚未在 UE Editor / Android 真机实测。
 - **基础第 7、8 课配套图文及交互演示（2026-12-17）**：每课补充两张中文自绘 SVG 和一个零依赖可交互 HTML，正文及课程目录已链接。未在 UE5.8 Editor / Android 真机运行测量，源讲义历史状态保持原记录。
 - **基础第 5、6 课补齐配套资料（2026-12-17）**：各新增两张自绘中文 SVG 和一份离线可操作 HTML，已更新课文与索引；未完成 UE 编辑器和 Android 真机实测。
@@ -16,7 +17,8 @@
 | 课程范围 | 已归档状态 | 链接 |
 | --- | --- | --- |
 | 001–010 基础讲义 | 已迁入 | [基础目录](engineering-notes/lessons/README.md#基础架构) |
-| 011–121 | **未核实完整原始讲义，未迁入** | [补传边界](engineering-notes/MIGRATION_STATUS.md) |
+| 011–012 | **依据历史确认主题重建，非原始讲义恢复** | [第 11 课 RHI](engineering-notes/lessons/rendering/011-rhi-render-hardware-interface.md) · [第 12 课 RDG](engineering-notes/lessons/rendering/012-rdg-render-dependency-graph.md) |
+| 013–121 | **原始完整讲义未找回，尚未归档** | [补传边界](engineering-notes/MIGRATION_STATUS.md) |
 | 122–124 渲染 | 已迁入 | [渲染目录](engineering-notes/lessons/README.md#渲染) |
 | 125–129 Pak | 已迁入 | [Pak 连载](engineering-notes/lessons/packaging/PAK_SERIES.md) |
 | 130 Pak | 已发布 · 2026-12-17 | [加密与签名](engineering-notes/lessons/packaging/130-pak-encryption-signing.md) |

@@ -8,6 +8,7 @@
 - **进阶发布索引与下一课**：[ADVANCED_PROGRESS.md](ADVANCED_PROGRESS.md)。
 - **旧仓库补传与缺失说明**：[迁移记录](engineering-notes/MIGRATION_STATUS.md)。
 - **已核实发布至第 130 课**：[加密了，为什么还要签名？](engineering-notes/lessons/packaging/130-pak-encryption-signing.md)（2026-12-17）。历史补归档 001–010、122–129、W01–W06、材质独立课程与配套图文；下一课 131。
+- **第 11、12 课已按原历史主题重建归档**：[RHI：跨平台接口](engineering-notes/lessons/rendering/011-rhi-render-hardware-interface.md) · [RDG：渲染依赖图](engineering-notes/lessons/rendering/012-rdg-render-dependency-graph.md)；原始全文未找回，重建版有自绘 SVG 与离线交互实验，不改变正在进行的第 130→131 课主线。
 - **课程 ≠ 掌握**：仓库已发布仅说明讲义归档，不代表学习者已经完成实验或掌握知识。
 
 ---
@@ -23,9 +24,9 @@
 
 **这是与下方 Day001–Day050 不同的一条课程线。** 持续沿原有基础/进阶连载编号讲授，每天北京时间 08:00 生成并尝试上传；历史课程分批迁入，不因为切换 Git 仓库而从 Day002 重排。
 
-- [开放式进阶课程目录](lessons/advanced/README.md)
+- [开放式进阶课程目录](engineering-notes/lessons/README.md)
 - [开放式课程归档与迁移进度](ADVANCED_PROGRESS.md)
-- **已迁入：** [第 2 课 · UObject → Actor → Pawn → Character](lessons/advanced/foundations/002-uobject-actor-pawn-character.md)，附两张类关系 SVG 和[离线控制器演示](demos/advanced/002-pawn-possession.html)。
+- **开放式历史课程归档：** [完整基础第 1～10 课](engineering-notes/lessons/README.md#基础架构) · [第 11～12 课重建版](engineering-notes/lessons/README.md#渲染)。
 
 以下内容仍是原来独立的 50 天体系及其历史进度，不因为本次迁移改变。
 
