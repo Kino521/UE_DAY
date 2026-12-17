@@ -5,8 +5,8 @@
 - 每日执行：北京时间 08:00（Asia/Shanghai）。
 - 唯一上传仓库：`Kino521/UE_DAY`，分支 `main`。
 - 正文归档根目录：[engineering-notes/](engineering-notes/README.md)。
-- 当前已确认最近发布：**第 130 课**（2026-12-17）。
-- **下一课：第 131 课**《从零写一个自己的 Pak 分析工具》。第 131–134 课仍以[Pak 课程计划](engineering-notes/lessons/packaging/PAK_SERIES.md)为准，未发布前不得计入正文。
+- 当前已确认最近发布：**第 131 课**（2026-12-18）。
+- **下一课：第 132 课**《有了 Pak，为什么还要引入 IoStore？》。第 132–134 课仍以[Pak 课程计划](engineering-notes/lessons/packaging/PAK_SERIES.md)为准，未发布前不得计入正文。
 - 用户实际学习完成与掌握：未确认。
 - **新编第 15、16 课（2026-12-17）**：原历史主题和全文仍无法确认，独立新写 Texture Streaming / SVT 过渡课程，每篇各有两张自绘中文 SVG、单文件离线交互实验、编辑器练习与主题直接相关的 Epic 官方资料。历史原文未恢复，且未实测 UE5.8/Android Vulkan，用户掌握状态未确认。
 - **第 13、14 课新编衔接内容（2026-12-17）**：因无法核实历史原第13/14课主题或完整正文，按第11课 RHI → 第12课 RDG 的知识依赖新写 Global Shader/Compute 与 GPU Readback，明确不标为原文恢复。各有两张自绘中文 SVG、离线交互 HTML、UE5.8 官方文档/C++ API、最近似 Epic 官方演讲。未在 UE Editor / Android 真机实测，用户学习掌握状态未确认。
@@ -26,7 +26,8 @@
 | 122–124 渲染 | 已迁入 | [渲染目录](engineering-notes/lessons/README.md#渲染) |
 | 125–129 Pak | 已迁入 | [Pak 连载](engineering-notes/lessons/packaging/PAK_SERIES.md) |
 | 130 Pak | 已发布 · 2026-12-17 | [加密与签名](engineering-notes/lessons/packaging/130-pak-encryption-signing.md) |
-| 131–134 Pak | 仅课纲，未发布正文 | [课表](engineering-notes/lessons/packaging/PAK_SERIES.md) |
+| 131 Pak | 已发布 · 2026-12-18 · Python 合成日志单测通过；UE 未实测 | [清单分析工具](engineering-notes/lessons/packaging/131-pak-list-audit.md) |
+| 132–134 Pak | 仅课纲，未发布正文 | [课表](engineering-notes/lessons/packaging/PAK_SERIES.md) |
 | W01–W06 关卡独立专题 | 已迁入 | [World 专题](engineering-notes/lessons/README.md#关卡专题) |
 | 材质 EX01、《追踪一个像素》 | 已迁入正文及全部配套资源 | [材质目录](engineering-notes/lessons/README.md#材质专项) |
 | 材质 M01–M12 | 仅课纲，未发布正文 | [计划](engineering-notes/lessons/materials/MATERIAL_SERIES.md) |

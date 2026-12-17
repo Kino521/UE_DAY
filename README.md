@@ -7,7 +7,7 @@
 - **完整进阶讲义及配套材料**：[进入 engineering-notes 归档](engineering-notes/README.md)。
 - **进阶发布索引与下一课**：[ADVANCED_PROGRESS.md](ADVANCED_PROGRESS.md)。
 - **旧仓库补传与缺失说明**：[迁移记录](engineering-notes/MIGRATION_STATUS.md)。
-- **已核实发布至第 130 课**：[加密了，为什么还要签名？](engineering-notes/lessons/packaging/130-pak-encryption-signing.md)（2026-12-17）。历史补归档 001–010、122–129、W01–W06、材质独立课程与配套图文；下一课 131。
+- **已核实发布至第 131 课**：[从零写一个自己的 Pak 分析工具](engineering-notes/lessons/packaging/131-pak-list-audit.md)（2026-12-18）。历史补归档 001–010、122–129、W01–W06、材质独立课程与配套图文；下一课 132。
 - **第 11、12 课已按原历史主题重建归档**：[RHI：跨平台接口](engineering-notes/lessons/rendering/011-rhi-render-hardware-interface.md) · [RDG：渲染依赖图](engineering-notes/lessons/rendering/012-rdg-render-dependency-graph.md)；原始全文未找回，重建版有自绘 SVG 与离线交互实验，不改变正在进行的第 130→131 课主线。
 - **第 13、14 课为新编过渡课（原历史主题未能核实）**：[Global Shader / RDG Compute](engineering-notes/lessons/rendering/013-global-shader-compute-rdg.md) · [GPU Readback](engineering-notes/lessons/rendering/014-gpu-readback-sync-async.md)。它们是可学习的新讲义，**不是恢复的历史第13、14课**；各附自绘图与离线实验，不影响每日已发布到第130课、下一课131的开放式主线。
 - **第 15、16 课继续新编纹理资源专题（历史原题未知）**：[Texture Streaming / Mip Pool](engineering-notes/lessons/rendering/015-texture-streaming-mip-budget.md) · [Streaming Virtual Texturing / Tile Cache](engineering-notes/lessons/rendering/016-streaming-virtual-texturing-tile-pool.md)；均配中文 SVG 与离线交互实验。**它们不是原历史讲义恢复，且不改变第 130→131 课的每日开放式主线。**
