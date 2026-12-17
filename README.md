@@ -7,7 +7,7 @@
 - **完整进阶讲义及配套材料**：[进入 engineering-notes 归档](engineering-notes/README.md)。
 - **进阶发布索引与下一课**：[ADVANCED_PROGRESS.md](ADVANCED_PROGRESS.md)。
 - **旧仓库补传与缺失说明**：[迁移记录](engineering-notes/MIGRATION_STATUS.md)。
-- **已核实发布至第 129 课**：本次补归档 001–010、122–129、W01–W06、材质独立课程与配套图文；下次进阶课程从实际尚未发布的第 130 课继续。
+- **已核实发布至第 130 课**：[加密了，为什么还要签名？](engineering-notes/lessons/packaging/130-pak-encryption-signing.md)（2026-12-17）。历史补归档 001–010、122–129、W01–W06、材质独立课程与配套图文；下一课 131。
 - **课程 ≠ 掌握**：仓库已发布仅说明讲义归档，不代表学习者已经完成实验或掌握知识。
 
 ---

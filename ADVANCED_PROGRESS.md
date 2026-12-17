@@ -5,8 +5,8 @@
 - 每日执行：北京时间 08:00（Asia/Shanghai）。
 - 唯一上传仓库：`Kino521/UE_DAY`，分支 `main`。
 - 正文归档根目录：[engineering-notes/](engineering-notes/README.md)。
-- 当前已确认最近发布：**第 129 课**（2026-12-16）。
-- **下一课：第 130 课**《加密了，为什么还要签名？》。第 130–134 课仍以[Pak 课程计划](engineering-notes/lessons/packaging/PAK_SERIES.md)为准，未发布前不得计入正文。
+- 当前已确认最近发布：**第 130 课**（2026-12-17）。
+- **下一课：第 131 课**《从零写一个自己的 Pak 分析工具》。第 131–134 课仍以[Pak 课程计划](engineering-notes/lessons/packaging/PAK_SERIES.md)为准，未发布前不得计入正文。
 - 用户实际学习完成与掌握：未确认。
 - **第 3、4 课配套资料已补齐（2026-12-16）**：每课新增两张中文自绘 SVG 和一个单文件离线可交互 HTML，正文及课程目录已经链接。教学图与演示不是 Editor 截图，尚未在目标 UE/Android 运行实测。
 
@@ -16,7 +16,8 @@
 | 011–121 | **未核实完整原始讲义，未迁入** | [补传边界](engineering-notes/MIGRATION_STATUS.md) |
 | 122–124 渲染 | 已迁入 | [渲染目录](engineering-notes/lessons/README.md#渲染) |
 | 125–129 Pak | 已迁入 | [Pak 连载](engineering-notes/lessons/packaging/PAK_SERIES.md) |
-| 130–134 Pak | 仅课纲，未发布正文 | [课表](engineering-notes/lessons/packaging/PAK_SERIES.md) |
+| 130 Pak | 已发布 · 2026-12-17 | [加密与签名](engineering-notes/lessons/packaging/130-pak-encryption-signing.md) |
+| 131–134 Pak | 仅课纲，未发布正文 | [课表](engineering-notes/lessons/packaging/PAK_SERIES.md) |
 | W01–W06 关卡独立专题 | 已迁入 | [World 专题](engineering-notes/lessons/README.md#关卡专题) |
 | 材质 EX01、《追踪一个像素》 | 已迁入正文及全部配套资源 | [材质目录](engineering-notes/lessons/README.md#材质专项) |
 | 材质 M01–M12 | 仅课纲，未发布正文 | [计划](engineering-notes/lessons/materials/MATERIAL_SERIES.md) |
